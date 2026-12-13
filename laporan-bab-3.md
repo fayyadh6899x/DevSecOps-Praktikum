@@ -14,7 +14,7 @@ cd ~/docker-lab-github/bab-3
 
 Setelah direktori dibuat, perintah `cd` digunakan untuk berpindah ke direktori `bab-3`. Lokasi kerja aktif dapat dikenali melalui prompt terminal.
 
-![Pembuatan struktur direktori kerja](assets/prak-1.png)
+![Pembuatan struktur direktori kerja](bab-3/assets/prak-1.png)
 
 ## 3.2 Konfigurasi Arsitektur Layanan
 
@@ -32,7 +32,7 @@ Berkas konfigurasi dibuat atau disunting menggunakan:
 nano compose.yaml
 ```
 
-![Konfigurasi Docker Compose](assets/prak-2.png)
+![Konfigurasi Docker Compose](bab-3/assets/prak-2.png)
 
 ## 3.3 Menyiapkan Dependensi Aplikasi
 
@@ -48,7 +48,7 @@ Dependensi yang digunakan adalah:
 - **psycopg**: adaptor PostgreSQL untuk Python yang memungkinkan aplikasi melakukan koneksi dan menjalankan perintah SQL pada basis data.
 - **Gunicorn**: server WSGI untuk menjalankan aplikasi Flask pada lingkungan kontainer. Gunicorn digunakan sebagai server aplikasi, bukan server pengembangan bawaan Flask.
 
-![Dependensi aplikasi Python](assets/prak-3.png)
+![Dependensi aplikasi Python](bab-3/assets/prak-3.png)
 
 ## 3.4 Implementasi Aplikasi Backend Flask
 
@@ -65,7 +65,7 @@ Aplikasi menyediakan dua endpoint utama:
 1. **`/`** — menjalankan kueri `SELECT version();` untuk memeriksa konektivitas ke PostgreSQL dan mengambil informasi versi basis data. Hasilnya dikembalikan dalam format JSON.
 2. **`/health`** — menjalankan kueri sederhana `SELECT 1;` untuk memeriksa apakah aplikasi dapat berkomunikasi dengan basis data. Jika pemeriksaan berhasil, endpoint mengembalikan status HTTP `200` dengan status kesehatan `healthy`. Jika terjadi kegagalan, aplikasi mengembalikan status HTTP `503`.
 
-![Kode sumber aplikasi Flask](assets/prak-4.png)
+![Kode sumber aplikasi Flask](bab-3/assets/prak-4.png)
 
 ## 3.5 Membuat Dockerfile Aplikasi
 
@@ -81,7 +81,7 @@ Setelah dependensi terpasang, kode sumber `app.py` disalin ke dalam image. Untuk
 
 Kontainer menyediakan port `5000` untuk layanan backend dan menjalankan aplikasi menggunakan Gunicorn dengan dua worker. Penggunaan Gunicorn ditujukan untuk menjalankan aplikasi WSGI pada lingkungan operasional kontainer.
 
-![Dockerfile aplikasi backend](assets/prak-5.png)
+![Dockerfile aplikasi backend](bab-3/assets/prak-5.png)
 
 ## 3.6 Konfigurasi Nginx sebagai Reverse Proxy
 
@@ -97,7 +97,7 @@ Aturan `location /` meneruskan permintaan ke backend Flask melalui `proxy_pass`.
 
 Sementara itu, aturan `location = /static.html` menangani permintaan terhadap halaman statis secara langsung dari direktori `/usr/share/nginx/html`. Karena rute ini ditangani oleh Nginx, permintaan tersebut tidak perlu diteruskan ke backend Flask.
 
-![Konfigurasi Nginx](assets/prak-6.png)
+![Konfigurasi Nginx](bab-3/assets/prak-6.png)
 
 ## 3.7 Menyiapkan Halaman Web Statis
 
@@ -111,7 +111,7 @@ Berkas HTML menggunakan struktur HTML5, atribut bahasa `id`, dan pengodean karak
 
 Berkas tersebut digunakan untuk menguji mekanisme bind mount, yaitu memasang berkas atau direktori dari host ke dalam kontainer sehingga Nginx dapat menyajikan konten lokal tersebut.
 
-![Halaman HTML statis](assets/prak-7.png)
+![Halaman HTML statis](bab-3/assets/prak-7.png)
 
 Halaman dapat diuji melalui alamat berikut setelah layanan dijalankan:
 
@@ -137,7 +137,7 @@ docker compose config --services
 
 Perintah ini menampilkan nama layanan yang dikenali oleh Docker Compose. Hasil pemeriksaan menunjukkan tiga layanan, yaitu `db`, `app`, dan `web`. Tidak munculnya pesan kesalahan serta tampilnya ketiga layanan tersebut menunjukkan bahwa Docker Compose dapat membaca struktur layanan yang didefinisikan.
 
-![Validasi daftar layanan Docker Compose](assets/prak-8.png)
+![Validasi daftar layanan Docker Compose](bab-3/assets/prak-8.png)
 
 ## 3.9 Membangun dan Menjalankan Kontainer
 
@@ -151,7 +151,7 @@ Opsi `--build` memerintahkan Docker Compose membangun ulang image yang diperluka
 
 Hasil eksekusi menunjukkan bahwa Docker Compose berhasil membuat dua jaringan virtual, yaitu `bab-3_frontend` dan `bab-3_backend`. Selanjutnya, layanan basis data dijalankan dan mencapai status `Healthy`. Setelah kondisi tersebut terpenuhi, layanan backend dan web server turut dijalankan.
 
-![Proses membangun dan menjalankan layanan](assets/prak-9.png)
+![Proses membangun dan menjalankan layanan](bab-3/assets/prak-9.png)
 
 ## 3.10 Memeriksa Status Kontainer
 
@@ -169,7 +169,7 @@ Perintah tersebut menampilkan daftar kontainer yang dikelola oleh Docker Compose
 
 Hasil tersebut menunjukkan bahwa ketiga layanan telah berjalan dan pemetaan port Nginx tersedia untuk pengujian dari host.
 
-![Status kontainer Docker Compose](assets/prak-10.png)
+![Status kontainer Docker Compose](bab-3/assets/prak-10.png)
 
 ## 3.11 Pengujian Endpoint Aplikasi
 
@@ -185,7 +185,7 @@ Permintaan diterima oleh Nginx pada port `8080`, kemudian diteruskan ke backend 
 
 Respons yang diperoleh menunjukkan status `ok`, pesan bahwa Nginx, Flask, dan PostgreSQL berhasil terhubung, serta informasi versi PostgreSQL `16.15`. Hasil ini membuktikan bahwa permintaan dapat melewati reverse proxy, diproses oleh aplikasi backend, dan memperoleh respons dari basis data.
 
-![Pengujian konektivitas layanan](assets/prak-11.png)
+![Pengujian konektivitas layanan](bab-3/assets/prak-11.png)
 
 ### 3.11.2 Pengujian Endpoint Health Check
 
@@ -203,7 +203,7 @@ Opsi `-i` digunakan agar keluaran `curl` menampilkan header HTTP beserta isi res
 
 Respons tersebut menunjukkan bahwa endpoint `/health` berhasil dijalankan. Karena pemeriksaan pada endpoint ini juga melakukan kueri ke PostgreSQL, hasil `200 OK` menunjukkan bahwa backend dapat menyelesaikan pemeriksaan koneksi basis data pada saat pengujian.
 
-![Pengujian endpoint health check](assets/prak-12.png)
+![Pengujian endpoint health check](bab-3/assets/prak-12.png)
 
 ### 3.11.3 Pengujian Halaman Web Statis
 
@@ -217,7 +217,7 @@ Permintaan terhadap `/static.html` ditangani langsung oleh aturan khusus pada ko
 
 Tampilnya isi HTML tersebut menunjukkan bahwa Nginx dapat membaca dan menyajikan berkas statis yang dipasang melalui mekanisme bind mount.
 
-![Pengujian halaman statis](assets/prak-13.png)
+![Pengujian halaman statis](bab-3/assets/prak-13.png)
 
 ## 3.12 Pemeriksaan Log Layanan
 
@@ -231,7 +231,7 @@ Opsi `--tail 5` membatasi keluaran agar hanya menampilkan lima baris log terakhi
 
 Catatan log tersebut melengkapi hasil pengujian sebelumnya dengan memperlihatkan aktivitas yang tercatat pada masing-masing layanan.
 
-![Log ketiga layanan](assets/prak-14.png)
+![Log ketiga layanan](bab-3/assets/prak-14.png)
 
 ## 3.13 Menghentikan dan Membersihkan Layanan
 
