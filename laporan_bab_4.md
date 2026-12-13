@@ -13,7 +13,7 @@ cd bab-4
 
 Untuk memastikan seluruh direktori komponen arsitektur layanan telah terbentuk sesuai rancangan, dilakukan pemeriksaan isi direktori menggunakan perintah `ls -a`.
 
-![Struktur direktori kerja proyek](assets/prak-1.png)
+![Struktur direktori kerja proyek](bab-4/assets/prak-1.png)
 
 ## 4.2 Pembuatan Sertifikat SSL/TLS Self-Signed
 
