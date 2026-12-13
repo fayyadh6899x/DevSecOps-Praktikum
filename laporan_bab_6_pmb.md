@@ -11,7 +11,7 @@ pwd
 
 Keluaran terminal mengonfirmasi path absolut `/home/reusz/docker-lab-github/bab-6-pmb/pmb-devsecops-lab` sehingga seluruh perintah konfigurasi dan pengujian berikutnya dijalankan pada direktori yang tepat.
 
-![Verifikasi direktori kerja proyek](assets/prak-1.png)
+![Verifikasi direktori kerja proyek](bab-6-pmb/assets-pmb/prak-1.png)
 
 Selanjutnya, berkas `.gitignore` disusun untuk mencegah berkas kredensial, laporan hasil pemindaian atau bukti, serta berkas sementara Python ikut ter-commit ke repositori Git.
 
@@ -21,7 +21,7 @@ nano .gitignore
 
 Aturan pada `.gitignore` mengecualikan `.env`, isi direktori `reports/` (kecuali `.gitkeep`), `*.log`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `.coverage`, dan `cookies.txt` sesuai praktik keamanan DevSecOps.
 
-![Konfigurasi berkas .gitignore](assets/prak-2.png)
+![Konfigurasi berkas .gitignore](bab-6-pmb/assets-pmb/prak-2.png)
 
 ## 6.2 Pemeriksaan Struktur Proyek dan Layanan Docker Compose
 
@@ -33,7 +33,7 @@ find . -maxdepth 3 -type f | sort
 
 Struktur proyek mencakup kode aplikasi beserta pengujian dan template di `app/`, konfigurasi orkestrasi `compose.yaml`, pengaturan pengumpul log di `fluent-bit/`, skrip inisialisasi basis data (`init-app/` dan `init-log/`), skrip otomasi di `scripts/`, kueri analisis insiden di `queries/incident-analysis.sql`, serta berkas pendukung seperti `README.md`, `Makefile`, `.env.example`, `MANIFEST.sha256`, dan `VERSION`.
 
-![Struktur berkas proyek PMB DevSecOps](assets/prak-3.png)
+![Struktur berkas proyek PMB DevSecOps](bab-6-pmb/assets-pmb/prak-3.png)
 
 Validasi awal terhadap sintaksis dan definisi layanan pada `compose.yaml` dilakukan menggunakan perintah:
 
@@ -43,7 +43,7 @@ docker compose config --services
 
 Keluaran menampilkan enam layanan yang berhasil di-parse tanpa galat, yaitu `app-db`, `log-db`, `fluent-bit`, `auth-service`, `registration-api`, dan `verification-worker`.
 
-![Validasi daftar layanan Docker Compose](assets/prak-4.png)
+![Validasi daftar layanan Docker Compose](bab-6-pmb/assets-pmb/prak-4.png)
 
 ## 6.3 Inisialisasi Variabel Lingkungan dan Validasi Statis
 
@@ -55,11 +55,11 @@ Skrip `scripts/setup.sh` digunakan untuk menyiapkan berkas `.env` secara aman. J
 ./scripts/setup.sh
 ```
 
-![Isi skrip setup.sh](assets/prak-5.png)
+![Isi skrip setup.sh](bab-6-pmb/assets-pmb/prak-5.png)
 
 Eksekusi `setup.sh` menghasilkan status `[PASS]` yang menandakan `.env` berhasil dibuat dengan kredensial acak beserta informasi akun laboratorium dan langkah lanjutan `make validate && make up`.
 
-![Keluaran eksekusi setup.sh](assets/prak-7.png)
+![Keluaran eksekusi setup.sh](bab-6-pmb/assets-pmb/prak-7.png)
 
 ### 6.3.2 Validasi Statis Proyek dengan `validate.sh`
 
@@ -69,11 +69,11 @@ Pemeriksaan statis dilakukan menggunakan skrip `scripts/validate.sh` yang memeri
 ./scripts/validate.sh
 ```
 
-![Isi skrip validate.sh](assets/prak-6.png)
+![Isi skrip validate.sh](bab-6-pmb/assets-pmb/prak-6.png)
 
 Hasil eksekusi menampilkan status `[PASS]` untuk parsing YAML Compose dengan enam layanan, kelulusan tiga pengujian unit pada `test_common.CommonTests` (`Ran 3 tests ... OK`), serta `[PASS] docker compose config` dan `[PASS] Validasi statis selesai.`. Pesan `Can't list 'tests'` berasal dari percobaan kompilasi pada direktori `tests` di akar proyek yang tidak ada dan tidak memengaruhi hasil akhir.
 
-![Keluaran eksekusi validate.sh](assets/prak-8.png)
+![Keluaran eksekusi validate.sh](bab-6-pmb/assets-pmb/prak-8.png)
 
 ## 6.4 Menjalankan Layanan dan Memeriksa Kesehatan Awal
 
@@ -85,7 +85,7 @@ docker compose up -d --build
 
 Keluaran menunjukkan `up 6/6` dengan `app-db`, `log-db`, dan `auth-service` berstatus `Healthy`, `verification-worker` dan `fluent-bit` berstatus `Running`, serta `registration-api` berstatus `Started`.
 
-![Proses membangun dan menjalankan layanan PMB](assets/prak-9.png)
+![Proses membangun dan menjalankan layanan PMB](bab-6-pmb/assets-pmb/prak-9.png)
 
 Status rinci kontainer diperiksa menggunakan perintah:
 
@@ -95,7 +95,7 @@ docker compose ps
 
 Terlihat `app-db`, `log-db`, dan `auth-service` berstatus `healthy`, sedangkan `registration-api` tampil `unhealthy` meskipun sudah berjalan selama 24 menit, sehingga perlu diperiksa endpoint dan log layanannya.
 
-![Status awal kontainer Docker Compose](assets/prak-10.png)
+![Status awal kontainer Docker Compose](bab-6-pmb/assets-pmb/prak-10.png)
 
 Pemeriksaan langsung ke endpoint kesehatan `registration-api` dilakukan melalui `curl`:
 
@@ -105,7 +105,7 @@ curl -fsS http://127.0.0.1:8080/healthz
 
 Respons JSON `{"service":"registration-api","status":"ok"}` menunjukkan layanan aplikasi sebenarnya aktif dan merespons normal, sehingga status `unhealthy` pada `docker compose ps` berkaitan dengan konfigurasi pemeriksaan kesehatan kontainer.
 
-![Pengujian endpoint healthz registration-api](assets/prak-11.png)
+![Pengujian endpoint healthz registration-api](bab-6-pmb/assets-pmb/prak-11.png)
 
 Kesiapan HTTP server internal Fluent Bit pada port `2020` juga diverifikasi menggunakan perintah:
 
@@ -115,7 +115,7 @@ curl -fsS http://127.0.0.1:2020/api/v1/health
 
 Respons mengembalikan informasi `fluent-bit` versi `4.2.8` edisi `Community` beserta flag fitur yang aktif seperti `FLB_HAVE_HTTP_SERVER`, `FLB_HAVE_TLS`, `FLB_HAVE_OPENSSL`, `FLB_HAVE_SQLDB`, dan `FLB_HAVE_METRICS`.
 
-![Pengujian endpoint kesehatan Fluent Bit](assets/prak-12.png)
+![Pengujian endpoint kesehatan Fluent Bit](bab-6-pmb/assets-pmb/prak-12.png)
 
 Halaman masuk portal diakses melalui peramban pada alamat berikut:
 
@@ -125,7 +125,7 @@ http://127.0.0.1:8080/login
 
 Tampilan formulir login "Portal Pendaftaran Mahasiswa Baru" pada *DevSecOps Laboratory* memuat kolom nama pengguna dan kata sandi dengan akun sintetis `student` / `StudentLab!2026`.
 
-![Halaman login Portal Pendaftaran Mahasiswa Baru](assets/prak-13.png)
+![Halaman login Portal Pendaftaran Mahasiswa Baru](bab-6-pmb/assets-pmb/prak-13.png)
 
 ## 6.5 Pengujian Skenario Alur Normal dan Gangguan Timeout
 
@@ -139,15 +139,15 @@ Alur normal diharapkan berjalan dari `login_success` menuju `registration_submit
 
 Keluaran menampilkan `[PASS] Portal PMB siap`, `Request ID: REQ-41ad32a9802546fa8f5b64b8c2833d35`, baris basis data berstatus `VERIFIED` pada `attempt` `1` tanpa `failure_code`, dan ditutup dengan `[PASS] Demo normal selesai. Status yang diharapkan: VERIFIED.`.
 
-![Pengujian otomatis skenario alur normal](assets/prak-14.png)
+![Pengujian otomatis skenario alur normal](bab-6-pmb/assets-pmb/prak-14.png)
 
 Pengujian manual juga dilakukan dengan memastikan mode normal (`./scripts/set-incident.sh none`), masuk ke portal, mengisi data sintetis pada formulir pendaftaran (Langkah 2), dan mengirim pendaftaran. Panel *Kontrak Log* di sisi kanan menampilkan field yang dicatat (`request_id`, `user_ref`, `status`, `program`, `event`, waktu, serta `retry` dan kode kegagalan *worker*) dan menegaskan bahwa nama, email, password, cookie, serta token tidak ditulis ke log aplikasi.
 
-![Formulir pendaftaran manual mode normal](assets/prak-15.png)
+![Formulir pendaftaran manual mode normal](bab-6-pmb/assets-pmb/prak-15.png)
 
 Pada halaman *Status verifikasi* (Langkah 3) dengan mode insiden `none`, dua pendaftaran (`D3 Teknik Informatika` dan `Sarjana Terapan Teknik Informatika`) tercatat berstatus `VERIFIED` pada percobaan pertama tanpa kode kegagalan beserta masing-masing `request_id`.
 
-![Halaman status verifikasi mode normal](assets/prak-16.png)
+![Halaman status verifikasi mode normal](bab-6-pmb/assets-pmb/prak-16.png)
 
 ### 6.5.2 Skenario Gangguan Timeout
 
@@ -159,7 +159,7 @@ Skenario gangguan *timeout* diharapkan memicu `verification_retry` sebanyak tiga
 
 Keluaran menampilkan `Request ID: REQ-e24b7aa6b7d84742994c67e5abe795cd`, status `FAILED`, `attempt` `3`, `failure_code` `VERIFY-TIMEOUT`, serta pesan `[PASS] Demo insiden selesai. Status yang diharapkan: FAILED / VERIFY-TIMEOUT.`.
 
-![Pengujian otomatis skenario gangguan timeout](assets/prak-17.png)
+![Pengujian otomatis skenario gangguan timeout](bab-6-pmb/assets-pmb/prak-17.png)
 
 Untuk pengujian manual, mode insiden diaktifkan dengan `./scripts/set-incident.sh timeout`, pendaftaran baru dikirim melalui peramban, lalu mode dikembalikan ke `./scripts/set-incident.sh none` dan transaksi baru dibuat untuk membuktikan pemulihan (*recovery*).
 
@@ -167,11 +167,11 @@ Untuk pengujian manual, mode insiden diaktifkan dengan `./scripts/set-incident.s
 ./scripts/set-incident.sh timeout
 ```
 
-![Formulir pendaftaran manual mode timeout](assets/prak-18.png)
+![Formulir pendaftaran manual mode timeout](bab-6-pmb/assets-pmb/prak-18.png)
 
 Halaman *Status verifikasi* pada mode `timeout` memperlihatkan dua pendaftaran berstatus `FAILED` dengan 3 percobaan dan kode `VERIFY-TIMEOUT` (`REQ-4c6b0936...` dan `REQ-e24b7aa6...`) serta dua pendaftaran sebelumnya berstatus `VERIFIED` pada percobaan pertama.
 
-![Halaman status verifikasi dengan kegagalan timeout](assets/prak-19.png)
+![Halaman status verifikasi dengan kegagalan timeout](bab-6-pmb/assets-pmb/prak-19.png)
 
 ## 6.6 Penelusuran Request ID dan Analisis Insiden pada Log Terpusat
 
@@ -186,7 +186,7 @@ docker compose exec -T app-db \
 
 Keluaran menampilkan empat baris transaksi terbaru yang memudahkan korelasi antara status aplikasi dan catatan log.
 
-![Daftar transaksi dan request ID pada app-db](assets/prak-20.png)
+![Daftar transaksi dan request ID pada app-db](bab-6-pmb/assets-pmb/prak-20.png)
 
 Salah satu `request_id` (`REQ-4c6b0936a7864aa3a70e49ffe3cd4c15`) disalin ke variabel `investigated_request_id` pada berkas `queries/incident-analysis.sql`:
 
@@ -194,7 +194,7 @@ Salah satu `request_id` (`REQ-4c6b0936a7864aa3a70e49ffe3cd4c15`) disalin ke vari
 nano queries/incident-analysis.sql
 ```
 
-![Penyesuaian request ID pada queries/incident-analysis.sql](assets/prak-21.png)
+![Penyesuaian request ID pada queries/incident-analysis.sql](bab-6-pmb/assets-pmb/prak-21.png)
 
 Kueri analisis insiden kemudian dijalankan terhadap basis data log terpusat pada layanan `log-db`:
 
@@ -206,7 +206,7 @@ docker compose exec -T log-db \
 
 Hasilnya menampilkan ringkasan *severity* pada `verification-worker` (`3` `WARN` dan `1` `ERROR`) serta lini masa tujuh event berurutan (`registration_submitted`, `http_request`, `verification_started`, tiga `verification_retry` pada attempt `1` hingga `3` berstatus `WARN`, dan `dependency_timeout` berstatus `ERROR` dengan `error_code` `VERIFY-TIMEOUT`).
 
-![Hasil kueri rekonstruksi lini masa insiden](assets/prak-22.png)
+![Hasil kueri rekonstruksi lini masa insiden](bab-6-pmb/assets-pmb/prak-22.png)
 
 ## 6.7 Pengujian Pipeline Log, Redaction, Buffering, dan Pengumpulan Bukti
 
@@ -220,7 +220,7 @@ Pemeriksaan menyeluruh terhadap kesehatan layanan, transaksi, log, dan pemeriksa
 
 Keluaran menunjukkan keenam kontainer berjalan normal (termasuk `registration-api` yang kini berstatus `healthy`), `[PASS] Fluent Bit siap`, `[PASS] Portal PMB siap`, 7 pendaftaran, 1292 record log tersimpan, serta `[PASS] Service sehat, transaksi tersedia, log tersimpan, dan pemeriksaan secret bersih.`.
 
-![Hasil verifikasi pipeline keseluruhan](assets/prak-23.png)
+![Hasil verifikasi pipeline keseluruhan](bab-6-pmb/assets-pmb/prak-23.png)
 
 Pengujian unit terkait mekanisme *redaction* dan validasi `request_id` dijalankan di dalam kontainer sementara `registration-api`:
 
@@ -231,7 +231,7 @@ docker compose run --rm --no-deps registration-api \
 
 Ketiga pengujian pada `test_common.CommonTests` lulus (`Ran 3 tests ... OK`), menandakan field sensitif disamarkan dan `request_id` dikelola sesuai aturan.
 
-![Hasil unit test redaction dan request ID](assets/prak-24.png)
+![Hasil unit test redaction dan request ID](bab-6-pmb/assets-pmb/prak-24.png)
 
 ### 6.7.2 Pengujian Buffering Database Log
 
@@ -243,7 +243,7 @@ docker compose exec -T log-db \
   -c "SELECT COUNT(*) AS total_records FROM logs.fluentbit;"
 ```
 
-![Jumlah record awal sebelum log-db dihentikan](assets/prak-25.png)
+![Jumlah record awal sebelum log-db dihentikan](bab-6-pmb/assets-pmb/prak-25.png)
 
 Layanan `log-db` dihentikan sementara menggunakan perintah:
 
@@ -251,11 +251,11 @@ Layanan `log-db` dihentikan sementara menggunakan perintah:
 docker compose stop log-db
 ```
 
-![Menghentikan layanan log-db untuk uji buffering](assets/prak-26.png)
+![Menghentikan layanan log-db untuk uji buffering](bab-6-pmb/assets-pmb/prak-26.png)
 
 Transaksi baru dikirim melalui portal saat `log-db` dihentikan dan tercatat pada alur pendaftaran.
 
-![Transaksi baru saat log-db tidak aktif](assets/prak-27.png)
+![Transaksi baru saat log-db tidak aktif](bab-6-pmb/assets-pmb/prak-27.png)
 
 Setelah memeriksa proses retry pengiriman log melalui `docker compose logs --tail 100 fluent-bit`, layanan `log-db` dijalankan kembali menggunakan perintah:
 
@@ -263,7 +263,7 @@ Setelah memeriksa proses retry pengiriman log melalui `docker compose logs --tai
 docker compose start log-db
 ```
 
-![Menjalankan kembali layanan log-db](assets/prak-28.png)
+![Menjalankan kembali layanan log-db](bab-6-pmb/assets-pmb/prak-28.png)
 
 Pemeriksaan ulang jumlah record pada `logs.fluentbit` menunjukkan kenaikan menjadi `1817` record, yang membuktikan log yang di-buffer berhasil diteruskan kembali setelah basis data log aktif.
 
@@ -273,7 +273,7 @@ docker compose exec -T log-db \
   -c "SELECT COUNT(*) AS total_records FROM logs.fluentbit;"
 ```
 
-![Jumlah record terbaru setelah log-db aktif kembali](assets/prak-29.png)
+![Jumlah record terbaru setelah log-db aktif kembali](bab-6-pmb/assets-pmb/prak-29.png)
 
 ### 6.7.3 Pengumpulan Bukti (`Evidence`)
 
@@ -285,11 +285,11 @@ Bukti hasil pengujian dikumpulkan ke direktori `reports/` melalui skrip:
 
 Keluaran menampilkan `[PASS] Evidence dibuat di direktori reports/. File .env tidak disertakan.` sehingga kredensial tetap aman.
 
-![Eksekusi pengumpulan bukti praktikum](assets/prak-30.png)
+![Eksekusi pengumpulan bukti praktikum](bab-6-pmb/assets-pmb/prak-30.png)
 
 Isi direktori `reports/` diperiksa dengan `ls -a` dan memuat lima berkas bukti: `compose-ps.txt`, `config-sha256.txt`, `fluent-bit-metrics.json`, `incident-analysis.txt`, dan `registration-status.txt`.
 
-![Daftar berkas bukti pada direktori reports](assets/prak-31.png)
+![Daftar berkas bukti pada direktori reports](bab-6-pmb/assets-pmb/prak-31.png)
 
 ## 6.8 Pembersihan Layanan
 
