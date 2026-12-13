@@ -12,7 +12,7 @@ cd bab-7
 la -a
 ```
 
-![Struktur direktori kerja Bab 7](bab-7-/assets/prak-1.png)
+![Struktur direktori kerja Bab 7](bab-7/assets/prak-1.png)
 
 ## 7.2 Konfigurasi Variabel Lingkungan dan Perlindungan Berkas Sensitif
 
@@ -22,7 +22,7 @@ Untuk menjaga keamanan kredensial dan memisahkan parameter konfigurasi dari kode
 nano .env.example
 ```
 
-![Isi berkas .env.example](bab-7-/assets/prak-2.png)
+![Isi berkas .env.example](bab-7/assets/prak-2.png)
 
 Berkas `.env.example` mendefinisikan lima variabel lingkungan utama, yaitu akun administrator Grafana (`GRAFANA_ADMIN_USER=admin` dan `GRAFANA_ADMIN_PASSWORD=grafanaadmin123`), akun akses baca-saja (*read-only*) untuk integrasi basis data log (`GRAFANA_DB_USER=grafana_reader` dan `GRAFANA_DB_PASSWORD=grafanareaderpass123`), serta nama basis data PostgreSQL (`POSTGRES_DB=labdb`).
 
@@ -34,7 +34,7 @@ chmod 600 .env
 nano .gitignore
 ```
 
-![Isi berkas .gitignore](bab-7-/assets/prak-3.png)
+![Isi berkas .gitignore](bab-7/assets/prak-3.png)
 
 ## 7.3 Konfigurasi Arsitektur Layanan Docker Compose
 
@@ -45,7 +45,7 @@ nano compose.yaml
 docker compose config --services
 ```
 
-![Daftar layanan utama pada compose.yaml](bab-7-/assets/prak-4.png)
+![Daftar layanan utama pada compose.yaml](bab-7/assets/prak-4.png)
 
 Konfigurasi layanan pada `compose.yaml` mencakup empat komponen inti serta satu layanan profil pengujian beban:
 
@@ -65,7 +65,7 @@ Pengaturan interval penarikan data, label eksternal, lokasi berkas aturan, dan d
 nano prometheus/prometheus.yml
 ```
 
-![Isi berkas prometheus/prometheus.yml](bab-7-/assets/prak-5.png)
+![Isi berkas prometheus/prometheus.yml](bab-7/assets/prak-5.png)
 
 Pada blok `global`, ditetapkan `scrape_interval: 15s`, `scrape_timeout: 10s`, dan `evaluation_interval: 15s`, disertai label global `environment: lab` dan `chapter: "7"`. Blok `rule_files` memuat dua berkas aturan di `/etc/prometheus/rules/`, sedangkan blok `scrape_configs` mendaftarkan tiga pekerjaan (*jobs*) pemantauan:
 
@@ -81,7 +81,7 @@ Untuk mempercepat eksekusi kueri dasbor yang kompleks, dibuat lima aturan pra-ko
 nano prometheus/rules/recording-rules.yml
 ```
 
-![Isi berkas prometheus/rules/recording-rules.yml](bab-7-/assets/prak-6.png)
+![Isi berkas prometheus/rules/recording-rules.yml](bab-7/assets/prak-6.png)
 
 Kelima metrik turunan yang dihasilkan meliputi:
 
@@ -99,7 +99,7 @@ Aturan deteksi anomali dan ambang batas peringatan didefinisikan di dalam grup `
 nano prometheus/rules/alert-rules.yml
 ```
 
-![Isi berkas prometheus/rules/alert-rules.yml](bab-7-/assets/prak-7.png)
+![Isi berkas prometheus/rules/alert-rules.yml](bab-7/assets/prak-7.png)
 
 Lima aturan peringatan yang dikonfigurasi terdiri atas:
 
@@ -117,7 +117,7 @@ Untuk memverifikasi logika pemicuan *alert* secara deterministik tanpa menunggu 
 nano prometheus/tests/rules.test.yml
 ```
 
-![Isi berkas prometheus/tests/rules.test.yml](bab-7-/assets/prak-8.png)
+![Isi berkas prometheus/tests/rules.test.yml](bab-7/assets/prak-8.png)
 
 Berkas pengujian menyimulasikan deret waktu masukan `up{job="node-exporter",instance="node-exporter:9100"}` dengan nilai `'1 0 0 0'` pada interval `1m`, lalu memverifikasi bahwa pada waktu evaluasi `eval_time: 2m`, peringatan `TargetDown` berstatus aktif (*firing*) lengkap dengan label (`severity: warning`, `category: availability`) dan anotasi yang diharapkan.
 
@@ -131,7 +131,7 @@ Agar Grafana langsung terhubung ke sumber data metrik dan log saat pertama kali 
 nano grafana/provisioning/datasources/datasources.yml
 ```
 
-![Isi berkas grafana/provisioning/datasources/datasources.yml](bab-7-/assets/prak-11.png)
+![Isi berkas grafana/provisioning/datasources/datasources.yml](bab-7/assets/prak-11.png)
 
 Konfigurasi mendefinisikan dua sumber data utama (serta mekanisme pembersihan duplikasi melalui `deleteDatasources`):
 
@@ -146,7 +146,7 @@ Konfigurasi pemuatan dasbor secara otomatis didefinisikan pada berkas `grafana/p
 nano grafana/provisioning/dashboards/provider.yml
 ```
 
-![Isi berkas grafana/provisioning/dashboards/provider.yml](bab-7-/assets/prak-9.png)
+![Isi berkas grafana/provisioning/dashboards/provider.yml](bab-7/assets/prak-9.png)
 
 Berkas `provider.yml` mendaftarkan penyedia bertipe `file` bernama `DevSecOps Lab` yang memindai direktori `/var/lib/grafana/dashboards` setiap `30` detik (`updateIntervalSeconds: 30`) dengan mode `allowUiUpdates: false` agar definisi dasbor tetap konsisten sesuai kode (*Dashboard as Code*).
 
@@ -189,7 +189,7 @@ docker compose run --rm --no-deps \
   check config /etc/prometheus/prometheus.yml
 ```
 
-![Hasil validasi konfigurasi dan aturan menggunakan promtool check config](bab-7-/assets/prak-10.png)
+![Hasil validasi konfigurasi dan aturan menggunakan promtool check config](bab-7/assets/prak-10.png)
 
 Keluaran terminal menampilkan status `SUCCESS` untuk berkas utama `prometheus.yml`, `5 rules found` pada `recording-rules.yml`, dan `5 rules found` pada `alert-rules.yml`. Selanjutnya dijalankan pengujian unit terhadap skenario simulasi pada `rules.test.yml`:
 
@@ -200,7 +200,7 @@ docker compose run --rm --no-deps \
   test rules /etc/prometheus/tests/rules.test.yml
 ```
 
-![Hasil pengujian unit aturan menggunakan promtool test rules](bab-7-/assets/prak-12.png)
+![Hasil pengujian unit aturan menggunakan promtool test rules](bab-7/assets/prak-12.png)
 
 Hasil `SUCCESS` mengonfirmasi bahwa ekspresi aturan dan logika waktu tunda (`for: 1m`) pada peringatan `TargetDown` bekerja sesuai spesifikasi.
 
@@ -212,14 +212,14 @@ Setelah seluruh berkas tervalidasi, seluruh image kontainer yang dibutuhkan diun
 docker compose pull
 ```
 
-![Proses pengunduhan image Docker untuk stack monitoring](bab-7-/assets/prak-13.png)
+![Proses pengunduhan image Docker untuk stack monitoring](bab-7/assets/prak-13.png)
 
 ```bash
 docker compose up -d
 docker compose ps
 ```
 
-![Aktivasi layanan node-exporter, prometheus, cadvisor, dan grafana](bab-7-/assets/prak-14.png)
+![Aktivasi layanan node-exporter, prometheus, cadvisor, dan grafana](bab-7/assets/prak-14.png)
 
 Keluaran menunjukkan keempat layanan (`pmb-lab-node-exporter-1`, `pmb-lab-prometheus-1`, `pmb-lab-cadvisor-1`, dan `pmb-lab-grafana-1`) beserta volume `pmb-lab_grafana-data` berhasil dibuat dan berstatus `Started`. Pemeriksaan otomatis menyeluruh kemudian dieksekusi menggunakan skrip `./scripts/verify-stack.sh`.
 
@@ -227,7 +227,7 @@ Keluaran menunjukkan keempat layanan (`pmb-lab-node-exporter-1`, `pmb-lab-promet
 ./scripts/verify-stack.sh
 ```
 
-![Hasil verifikasi kesehatan stack pemantauan melalui verify-stack.sh](bab-7-/assets/prak-15.png)
+![Hasil verifikasi kesehatan stack pemantauan melalui verify-stack.sh](bab-7/assets/prak-15.png)
 
 Seluruh pemeriksaan menghasilkan status `[PASS]`, membuktikan bahwa titik akhir HTTP Prometheus dan Grafana aktif, ketiga target *scrape* berstatus `up`, dan seluruh kueri PromQL mengembalikan data metrik yang valid.
 
@@ -235,31 +235,31 @@ Seluruh pemeriksaan menghasilkan status `[PASS]`, membuktikan bahwa titik akhir 
 
 Antarmuka web Prometheus diakses melalui alamat `http://127.0.0.1:9090` (menggunakan penerusan port lokal), sedangkan antarmuka Grafana diakses melalui `http://127.0.0.1:3000`.
 
-![Halaman utama antarmuka kueri Prometheus](bab-7-/assets/prak-16.png)
+![Halaman utama antarmuka kueri Prometheus](bab-7/assets/prak-16.png)
 
-![Halaman masuk antarmuka web Grafana](bab-7-/assets/prak-17.png)
+![Halaman masuk antarmuka web Grafana](bab-7/assets/prak-17.png)
 
 Pada halaman kueri Prometheus, dilakukan pengujian lima ekspresi PromQL untuk memverifikasi ketersediaan metrik dasar maupun metrik hasil *recording rules*:
 
 1. **`up`**: memverifikasi status ketersediaan seluruh target pemantauan (`cadvisor:8080`, `node-exporter:9100`, dan `prometheus:9090`) yang semuanya bernilai `1`.
 
-![Grafik hasil kueri PromQL up](bab-7-/assets/prak-18.png)
+![Grafik hasil kueri PromQL up](bab-7/assets/prak-18.png)
 
 2. **`instance:node_cpu_utilisation:ratio_rate5m * 100`**: menampilkan persentase utilisasi CPU host dari `node-exporter:9100` yang berada di kisaran `3,3%` hingga `6,1%`.
 
-![Grafik utilisasi CPU host dalam persentase](bab-7-/assets/prak-19.png)
+![Grafik utilisasi CPU host dalam persentase](bab-7/assets/prak-19.png)
 
 3. **`instance:node_memory_utilisation:ratio * 100`**: menampilkan persentase pemakaian memori host yang berada di kisaran `61%` hingga `74%`.
 
-![Grafik utilisasi memori host dalam persentase](bab-7-/assets/prak-20.png)
+![Grafik utilisasi memori host dalam persentase](bab-7/assets/prak-20.png)
 
 4. **`topk(5, container:cpu_usage_cores:rate1m)`**: menampilkan lima kontainer dengan konsumsi inti CPU tertinggi, termasuk layanan studi kasus PMB (`pmb-lab-app-db-1`, `pmb-lab-auth-service-1`) serta komponen pemantauan (`pmb-lab-cadvisor-1`, `pmb-lab-grafana-1`).
 
-![Grafik lima kontainer dengan penggunaan CPU tertinggi](bab-7-/assets/prak-21.png)
+![Grafik lima kontainer dengan penggunaan CPU tertinggi](bab-7/assets/prak-21.png)
 
 5. **`topk(5, container:memory_working_set_bytes:sum)`**: menampilkan lima kontainer dengan konsumsi memori *working set* terbesar pada host.
 
-![Grafik lima kontainer dengan penggunaan memori tertinggi](bab-7-/assets/prak-22.png)
+![Grafik lima kontainer dengan penggunaan memori tertinggi](bab-7/assets/prak-22.png)
 
 ## 7.10 Pengujian Beban Komputasi dan Pemicuan Alert
 
@@ -271,7 +271,7 @@ Untuk menguji deteksi saturasi CPU pada tingkat kontainer, dijalankan layanan `l
 docker compose --profile load up -d load-generator
 ```
 
-![Aktivasi kontainer load-generator](bab-7-/assets/prak-23.png)
+![Aktivasi kontainer load-generator](bab-7/assets/prak-23.png)
 
 Pemantauan dilakukan selama lebih dari dua menit menggunakan kueri `container:cpu_usage_cores:rate1m{name=~".*load-generator.*"}`. Grafik menunjukkan konsumsi CPU `pmb-lab-load-generator-1` melonjak hingga menyentuh batas maksimal alokasinya di angka `0.50` core.
 
@@ -279,7 +279,7 @@ Pemantauan dilakukan selama lebih dari dua menit menggunakan kueri `container:cp
 container:cpu_usage_cores:rate1m{name=~".*load-generator.*"}
 ```
 
-![Grafik lonjakan penggunaan CPU kontainer load-generator mencapai 0.5 core](bab-7-/assets/prak-24.png)
+![Grafik lonjakan penggunaan CPU kontainer load-generator mencapai 0.5 core](bab-7/assets/prak-24.png)
 
 Karena pemakaian CPU melampaui ambang batas `0.30` core selama lebih dari `1m`, aturan `ContainerHighCPU` bertransisi dari status `pending` menjadi `firing`, sebagaimana terpantau pada kueri `ALERTS{alertname="ContainerHighCPU"}`.
 
@@ -287,7 +287,7 @@ Karena pemakaian CPU melampaui ambang batas `0.30` core selama lebih dari `1m`, 
 ALERTS{alertname="ContainerHighCPU"}
 ```
 
-![Grafik transisi status alert ContainerHighCPU dari pending ke firing](bab-7-/assets/prak-25.png)
+![Grafik transisi status alert ContainerHighCPU dari pending ke firing](bab-7/assets/prak-25.png)
 
 Setelah bukti pengujian diperoleh, kontainer `load-generator` dihentikan dan dihapus dari sistem:
 
@@ -296,7 +296,7 @@ docker compose --profile load stop load-generator
 docker compose --profile load rm -f load-generator
 ```
 
-![Penghentian dan penghapusan kontainer load-generator](bab-7-/assets/prak-26.png)
+![Penghentian dan penghapusan kontainer load-generator](bab-7/assets/prak-26.png)
 
 ### 7.10.2 Pengujian Negatif Kegagalan Target (`TargetDown`)
 
@@ -306,7 +306,7 @@ Pengujian negatif dilakukan dengan menghentikan layanan `node-exporter` secara s
 docker compose stop node-exporter
 ```
 
-![Penghentian layanan node-exporter untuk pengujian negatif](bab-7-/assets/prak-29.png)
+![Penghentian layanan node-exporter untuk pengujian negatif](bab-7/assets/prak-29.png)
 
 Setelah menunggu lebih dari `75` detik (melewati satu siklus *scrape* `15s` ditambah durasi tunda aturan `for: 1m`), kueri `up{job="node-exporter"}` menunjukkan penurunan nilai dari `1` menjadi `0`, dan kueri `ALERTS{alertname="TargetDown",alertstate="firing"}` mengonfirmasi bahwa peringatan `TargetDown` berstatus aktif (*firing*).
 
@@ -314,13 +314,13 @@ Setelah menunggu lebih dari `75` detik (melewati satu siklus *scrape* `15s` dita
 up{job="node-exporter"}
 ```
 
-![Grafik penurunan nilai metrik up menjadi 0 pada node-exporter](bab-7-/assets/prak-27.png)
+![Grafik penurunan nilai metrik up menjadi 0 pada node-exporter](bab-7/assets/prak-27.png)
 
 ```promql
 ALERTS{alertname="TargetDown",alertstate="firing"}
 ```
 
-![Grafik status firing untuk alert TargetDown](bab-7-/assets/prak-28.png)
+![Grafik status firing untuk alert TargetDown](bab-7/assets/prak-28.png)
 
 Selanjutnya layanan `node-exporter` dijalankan kembali untuk memulihkan sistem. Dalam satu hingga dua siklus penarikan metrik berikutnya, nilai `up` kembali ke `1` dan status *alert* otomatis dinonaktifkan.
 
@@ -328,7 +328,7 @@ Selanjutnya layanan `node-exporter` dijalankan kembali untuk memulihkan sistem. 
 docker compose start node-exporter
 ```
 
-![Pemulihan layanan node-exporter](bab-7-/assets/prak-30.png)
+![Pemulihan layanan node-exporter](bab-7/assets/prak-30.png)
 
 ## 7.11 Verifikasi Dasbor Utama dan Integrasi Log Bab 6 pada Grafana
 
@@ -336,7 +336,7 @@ docker compose start node-exporter
 
 Pada antarmuka web Grafana, dibuka dasbor **DevSecOps Lab > Bab 7 — Resource Monitoring** yang telah dimuat secara otomatis melalui mekanisme *provisioning*. Dasbor menyajikan lima panel pemantauan waktu nyata, yaitu statistik **Jumlah Target Up** (`3`), grafik **Utilisasi CPU Host**, grafik **Utilisasi Memori Host**, grafik **Top 5 CPU Container**, serta grafik **Top 5 Memori Container**.
 
-![Tampilan dasbor utama Bab 7 — Resource Monitoring pada Grafana](bab-7-/assets/prak-31.png)
+![Tampilan dasbor utama Bab 7 — Resource Monitoring pada Grafana](bab-7/assets/prak-31.png)
 
 ### 7.11.2 Korelasi Data Log PostgreSQL Bab 6
 
@@ -346,7 +346,7 @@ Tahap akhir pengujian mengintegrasikan layanan Grafana Bab 7 dengan basis data l
 ./scripts/connect-bab6.sh
 ```
 
-![Eksekusi skrip connect-bab6.sh untuk membuat peran read-only dan menghubungkan PostgreSQL](bab-7-/assets/prak-32.png)
+![Eksekusi skrip connect-bab6.sh untuk membuat peran read-only dan menghubungkan PostgreSQL](bab-7/assets/prak-32.png)
 
 Keluaran skrip mengonfirmasi pembuatan peran basis data `grafana_reader`, pemberian hak akses `SELECT` secara terbatas pada skema `logs`, serta pemuatan ulang kontainer `pmb-lab-grafana-1`.
 
@@ -365,7 +365,7 @@ ORDER BY time DESC
 LIMIT 200;
 ```
 
-![Hasil eksplorasi log kontainer PMB dari PostgreSQL melalui Grafana Explore](bab-7-/assets/prak-33.png)
+![Hasil eksplorasi log kontainer PMB dari PostgreSQL melalui Grafana Explore](bab-7/assets/prak-33.png)
 
 Hasil kueri menampilkan riwayat catatan log terstruktur dari layanan `pmb-lab-registration-api-1` dan `pmb-lab-auth-service-1` secara berdampingan di dalam platform observabilitas yang sama dengan metrik Prometheus.
 
