@@ -52,7 +52,7 @@ Konfigurasi tersebut mendefinisikan tiga layanan utama dengan pembagian peran da
 
 Untuk menjamin layanan backend hanya dapat diakses melalui *reverse proxy*, hanya layanan `proxy` yang mendefinisikan pemetaan `ports:` ke mesin host. Layanan `apache-web` dan `flask-app` tidak mengekspos port ke host dan hanya berkomunikasi di dalam jaringan internal `web-net`.
 
-![Konfigurasi Docker Compose](assets/prak-2.png)
+![Konfigurasi Docker Compose](bab-4/assets/prak-2.png)
 
 ## 4.4 Konfigurasi Nginx sebagai Reverse Proxy dan Terminasi TLS
 
@@ -66,7 +66,7 @@ Konfigurasi mendefinisikan dua blok `upstream` internal untuk merujuk layanan ba
 
 Pada blok `server` port `80`, seluruh permintaan HTTP biasa dialihkan secara permanen menuju jalur HTTPS pada port `8443` menggunakan kode status `301`. Sementara itu, blok `server` port `443` mengaktifkan protokol enkripsi `TLSv1.2` dan `TLSv1.3` menggunakan sertifikat `lab.crt` dan kunci privat `lab.key`, serta menyertakan header keamanan HTTP. Pengaturan `proxy_pass` kemudian meneruskan lalu lintas rute utama (`/`) ke `apache_backend` dan rute `/api/` ke `flask_backend`.
 
-![Konfigurasi Nginx sebagai reverse proxy](assets/prak-3.png)
+![Konfigurasi Nginx sebagai reverse proxy](bab-4/assets/prak-3.png)
 
 ## 4.5 Menyiapkan Halaman Web Statis Apache
 
@@ -78,7 +78,7 @@ nano apache/sites/index.html
 
 Berkas HTML tersebut memuat judul dokumen **DevSecOps Bab 4**, judul utama **Apache di Belakang Nginx**, keterangan konfirmasi penyajian halaman melalui *reverse proxy*, serta sebuah tautan menuju rute `/api/` untuk menguji penerusan permintaan ke layanan backend Flask.
 
-![Halaman web statis Apache](assets/prak-4.png)
+![Halaman web statis Apache](bab-4/assets/prak-4.png)
 
 ## 4.6 Menyiapkan Dependensi Aplikasi Backend
 
@@ -93,7 +93,7 @@ Dependensi yang didefinisikan dikunci pada versi spesifik untuk menjaga konsiste
 - **`Flask==3.1.2`**: framework web Python untuk menyediakan endpoint API HTTP.
 - **`gunicorn==23.0.0`**: server WSGI untuk menjalankan aplikasi Flask pada lingkungan kontainer.
 
-![Dependensi aplikasi backend](assets/prak-5.png)
+![Dependensi aplikasi backend](bab-4/assets/prak-5.png)
 
 ## 4.7 Implementasi Aplikasi Backend Flask
 
@@ -108,7 +108,7 @@ Aplikasi menyediakan dua endpoint HTTP `GET`:
 1. **`/`** — mengembalikan respons dalam format JSON yang memuat status layanan (`ok`), pesan konfirmasi akses melalui Nginx, serta nilai header `X-Forwarded-Proto` yang diteruskan oleh *reverse proxy*.
 2. **`/health`** — mengembalikan respons JSON `{"status": "healthy"}` dengan kode status HTTP `200` untuk kebutuhan pemeriksaan kesehatan (*healthcheck*) oleh Docker Compose.
 
-![Kode sumber aplikasi Flask](assets/prak-6.png)
+![Kode sumber aplikasi Flask](bab-4/assets/prak-6.png)
 
 ## 4.8 Membuat Dockerfile Aplikasi Backend
 
@@ -120,7 +120,7 @@ nano app/Dockerfile
 
 Pembangunan image menggunakan `python:3.12-slim` sebagai *base image* dengan direktori kerja `/app`. Setelah dependensi dari `requirements.txt` dipasang dan `app.py` disalin ke dalam image, Dockerfile membuat pengguna sistem non-root bernama `appuser` dengan UID `10001` untuk meningkatkan keamanan eksekusi kontainer. Kontainer membuka port `5000` dan menjalankan aplikasi menggunakan Gunicorn dengan dua proses pekerja (*workers*).
 
-![Dockerfile aplikasi backend](assets/prak-7.png)
+![Dockerfile aplikasi backend](bab-4/assets/prak-7.png)
 
 ## 4.9 Validasi Konfigurasi Docker Compose
 
@@ -132,7 +132,7 @@ docker compose config --services
 
 Keluaran terminal menampilkan tiga layanan yang dikenali tanpa pesan kesalahan, yaitu `flask-app`, `apache-web`, dan `proxy`. Hasil ini memastikan struktur konfigurasi YAML telah valid.
 
-![Validasi daftar layanan Docker Compose](assets/prak-8.png)
+![Validasi daftar layanan Docker Compose](bab-4/assets/prak-8.png)
 
 ## 4.10 Membangun dan Menjalankan Kontainer
 
@@ -144,7 +144,7 @@ docker compose up -d --build
 
 Hasil eksekusi menunjukkan bahwa Docker Compose membentuk jaringan internal `bab-4_web-net` dan menjalankan ketiga kontainer. Kontainer `bab-4-flask-app-1` mencapai status `Healthy`, sedangkan `bab-4-apache-web-1` dan `bab-4-proxy-1` aktif dengan status `Started`.
 
-![Proses membangun dan menjalankan layanan](assets/prak-9.png)
+![Proses membangun dan menjalankan layanan](bab-4/assets/prak-9.png)
 
 ## 4.11 Memeriksa Status Kontainer
 
@@ -156,7 +156,7 @@ docker compose ps
 
 Keluaran tabel menunjukkan ketiga kontainer telah berjalan aktif selama 9 menit. Kontainer `bab-4-apache-web-1` dan `bab-4-flask-app-1` (berstatus `healthy`) hanya membuka port internal masing-masing (`80/tcp` dan `5000/tcp`), sementara `bab-4-proxy-1` memetakan port host `127.0.0.1:8080` ke `80/tcp` dan `127.0.0.1:8443` ke `443/tcp`.
 
-![Status kontainer Docker Compose](assets/prak-10.png)
+![Status kontainer Docker Compose](bab-4/assets/prak-10.png)
 
 ## 4.12 Pengujian Pengalihan HTTP, HTTPS, dan Endpoint Aplikasi
 
@@ -170,7 +170,7 @@ curl -I http://localhost:8080/
 
 Keluaran header menunjukkan kode status `HTTP/1.1 301 Moved Permanently` dengan nilai `Location: https://localhost:8443/`, yang membuktikan bahwa pengalihan permanen menuju jalur terenkripsi berfungsi sesuai konfigurasi.
 
-![Pengujian pengalihan otomatis HTTP ke HTTPS](assets/prak-11.png)
+![Pengujian pengalihan otomatis HTTP ke HTTPS](bab-4/assets/prak-11.png)
 
 ### 4.12.2 Pengujian Akses HTTPS ke Halaman Utama Apache
 
@@ -182,7 +182,7 @@ curl -k -i https://localhost:8443/
 
 Hasil keluaran menampilkan status `HTTP/1.1 200 OK` beserta header keamanan HTTP (`X-Content-Type-Options`, `X-Frame-Options`, dan `Referrer-Policy`) diikuti kode HTML halaman statis dari layanan `apache-web`.
 
-![Pengujian akses HTTPS ke halaman utama Apache](assets/prak-12.png)
+![Pengujian akses HTTPS ke halaman utama Apache](bab-4/assets/prak-12.png)
 
 ### 4.12.3 Pengujian Akses HTTPS ke Endpoint API Flask
 
@@ -194,7 +194,7 @@ curl -k https://localhost:8443/api/
 
 Keluaran terminal mengembalikan respons JSON dari `flask-app` dengan status `"ok"` dan nilai `"forwarded_proto": "https"`, yang membuktikan bahwa Nginx meneruskan permintaan terenkripsi beserta informasi protokol asalnya ke backend Flask.
 
-![Pengujian akses HTTPS ke endpoint API Flask](assets/prak-13.png)
+![Pengujian akses HTTPS ke endpoint API Flask](bab-4/assets/prak-13.png)
 
 ### 4.12.4 Pengujian Endpoint Health Check melalui HTTPS
 
@@ -206,7 +206,7 @@ curl -k -i https://localhost:8443/api/health
 
 Hasil pengujian menampilkan status `HTTP/1.1 200 OK` dengan tipe konten `application/json`, header keamanan HTTP, serta isi respons `{"status":"healthy"}`.
 
-![Pengujian endpoint health check melalui HTTPS](assets/prak-14.png)
+![Pengujian endpoint health check melalui HTTPS](bab-4/assets/prak-14.png)
 
 ### 4.12.5 Pengujian Negosiasi Protokol TLS/SSL
 
@@ -221,7 +221,7 @@ openssl s_client \
 
 Keluaran terminal mengonfirmasi koneksi berhasil terjalin (`CONNECTION ESTABLISHED`) dengan negosiasi protokol `TLSv1.3`, *ciphersuite* `TLS_AES_256_GCM_SHA384`, serta identitas sertifikat *self-signed* `CN = localhost, O = DevSecOps Docker Lab`.
 
-![Pengujian negosiasi protokol TLS/SSL](assets/prak-15.png)
+![Pengujian negosiasi protokol TLS/SSL](bab-4/assets/prak-15.png)
 
 ## 4.13 Pemeriksaan Isolasi Jaringan dan Komunikasi Internal
 
@@ -233,7 +233,7 @@ docker compose ps
 
 Hasil pemeriksaan mengonfirmasi bahwa `bab-4-apache-web-1` dan `bab-4-flask-app-1` tidak memiliki *published port* ke mesin host, sedangkan `bab-4-proxy-1` menjadi satu-satunya layanan yang terhubung ke antarmuka lokal `127.0.0.1:8080` dan `127.0.0.1:8443`.
 
-![Pemeriksaan isolasi jaringan dan port kontainer](assets/prak-16.png)
+![Pemeriksaan isolasi jaringan dan port kontainer](bab-4/assets/prak-16.png)
 
 Selanjutnya, komunikasi internal antar-kontainer di dalam jaringan `web-net` diuji langsung dari dalam kontainer `proxy` menuju `apache-web` menggunakan resolusi DNS internal Docker:
 
@@ -243,7 +243,7 @@ docker compose exec proxy wget -qO- http://apache-web/
 
 Keluaran terminal menampilkan kode sumber halaman HTML milik `apache-web`, yang membuktikan koneksi internal antar-layanan berjalan lancar.
 
-![Pengujian komunikasi internal proxy ke apache-web](assets/prak-17.png)
+![Pengujian komunikasi internal proxy ke apache-web](bab-4/assets/prak-17.png)
 
 Pengujian serupa dilakukan dari kontainer `proxy` menuju layanan `flask-app` pada port internal `5000`:
 
@@ -253,7 +253,7 @@ docker compose exec proxy wget -qO- http://flask-app:5000/health
 
 Keluaran terminal mengembalikan respons JSON `{"status":"healthy"}`, yang memastikan kontainer `proxy` dapat menjangkau endpoint internal backend Flask secara langsung.
 
-![Pengujian komunikasi internal proxy ke flask-app](assets/prak-18.png)
+![Pengujian komunikasi internal proxy ke flask-app](bab-4/assets/prak-18.png)
 
 ## 4.14 Pemeriksaan Log Layanan Nginx
 
@@ -265,7 +265,7 @@ tail -n 20 logs/nginx/access.log
 
 Keluaran terminal menampilkan catatan permintaan dari klien (`curl/8.5.0`) melalui IP `172.18.0.1`, mencakup kode status pengalihan `301` pada akses HTTP serta kode sukses `200` pada akses HTTPS ke rute `/`, `/api/`, dan `/api/health`.
 
-![Pemeriksaan access log Nginx](assets/prak-19.png)
+![Pemeriksaan access log Nginx](bab-4/assets/prak-19.png)
 
 Pemeriksaan juga dilakukan terhadap catatan kesalahan Nginx pada berkas `logs/nginx/error.log`:
 
@@ -275,7 +275,7 @@ tail -n 20 logs/nginx/error.log
 
 Isi log hanya menampilkan pesan informasi (`[notice]`) terkait inisialisasi layanan `nginx/1.31.5` dan aktivasi proses pekerja tanpa adanya pesan kesalahan (`[error]`), yang membuktikan bahwa layanan berjalan stabil.
 
-![Pemeriksaan error log Nginx](assets/prak-20.png)
+![Pemeriksaan error log Nginx](bab-4/assets/prak-20.png)
 
 ## 4.15 Menghentikan dan Membersihkan Layanan
 
