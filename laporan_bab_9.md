@@ -10,7 +10,7 @@ cd bab-09
 pwd
 ```
 
-![Persiapan Struktur Direktori Bab 9](assets/bab-9-/assets/prak-1.png)
+![Persiapan Struktur Direktori Bab 9](assets/bab-9/assets/prak-1.png)
 
 ## 9.2 Konfigurasi Variabel Lingkungan dan Perlindungan Berkas Sensitif
 
@@ -38,7 +38,7 @@ MAHASISWA_PASSWORD=GANTI_DENGAN_NILAI_ACAK
 ADMINLAB_PASSWORD=GANTI_DENGAN_NILAI_ACAK
 ```
 
-![Konfigurasi .env.example](assets/bab-9-/assets/prak-2.png)
+![Konfigurasi .env.example](assets/bab-9/assets/prak-2.png)
 
 Selanjutnya, dikonfigurasi berkas `.gitignore` untuk mengecualikan berkas `.env`, seluruh hasil bukti di dalam `reports/*` (kecuali berkas penanda `.gitkeep`), serta berkas *cache* Python agar tidak ikut terunggah ke repositori GitHub.
 
@@ -57,7 +57,7 @@ __pycache__/
 .pytest_cache/
 ```
 
-![Konfigurasi .gitignore](assets/bab-9-/assets/prak-3.png)
+![Konfigurasi .gitignore](assets/bab-9/assets/prak-3.png)
 
 Berkas penanda `reports/.gitkeep` dibuat agar direktori `reports` tetap terstruktur dalam repositori tanpa mengekspos bukti sensitif. Kemudian, dibuat berkas `.dockerignore` untuk mencegah penyalinan berkas rahasia (`.env`, `.git`, `realm`, `scripts`, `reports`) ke dalam *build context* image Docker aplikasi.
 
@@ -80,7 +80,7 @@ __pycache__
 *.pyo
 ```
 
-![Konfigurasi .dockerignore](assets/bab-9-/assets/prak-4.png)
+![Konfigurasi .dockerignore](assets/bab-9/assets/prak-4.png)
 
 ## 9.3 Konfigurasi Realm Keycloak (`devsecops-lab-realm.json`)
 
@@ -441,7 +441,7 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
 CMD ["gunicorn", "--bind=0.0.0.0:5000", "--workers=2", "--threads=2", "--timeout=30", "app:app"]
 ```
 
-![Konfigurasi app/Dockerfile](assets/bab-9-/assets/prak-5.png)
+![Konfigurasi app/Dockerfile](assets/bab-9/assets/prak-5.png)
 
 ## 9.5 Orkestrasi Layanan dan Hardening Kontainer (`compose.yaml`)
 
@@ -606,7 +606,7 @@ chmod 600 .env 2>/dev/null || true
 echo "PASS: .env dibuat. Simpan kredensial di password manager; jangan commit file ini."
 ```
 
-![Konfigurasi scripts/generate-env.sh](assets/bab-9-/assets/prak-6.png)
+![Konfigurasi scripts/generate-env.sh](assets/bab-9/assets/prak-6.png)
 
 ### 9.6.2 Skrip Validasi Statis (`scripts/validate-lab.sh`)
 
@@ -671,7 +671,7 @@ fi
 echo "PASS: validasi statis selesai."
 ```
 
-![Konfigurasi scripts/validate-lab.sh](assets/bab-9-/assets/prak-7.png)
+![Konfigurasi scripts/validate-lab.sh](assets/bab-9/assets/prak-7.png)
 
 ### 9.6.3 Skrip Pengujian Negatif (`scripts/negative-tests.sh`)
 
@@ -819,7 +819,7 @@ fi
 echo "PASS: evidence tersimpan pada reports/. Tinjau ulang sebelum dibagikan."
 ```
 
-![Konfigurasi scripts/collect-evidence.sh](assets/bab-9-/assets/prak-8.png)
+![Konfigurasi scripts/collect-evidence.sh](assets/bab-9/assets/prak-8.png)
 
 ## 9.7 Pembangkitan Kredensial dan Validasi Statis
 
@@ -832,7 +832,7 @@ ls -l .env
 sed -n 's/^\([^=]*\)=.*/\1=<REDACTED>/p' .env
 ```
 
-![Pembangkitan .env dan Verifikasi Redacted](assets/bab-9-/assets/prak-9.png)
+![Pembangkitan .env dan Verifikasi Redacted](assets/bab-9/assets/prak-9.png)
 
 Selanjutnya dijalankan validasi statis menggunakan `./scripts/validate-lab.sh` serta pemeriksaan layanan dan image yang terdaftar pada `compose.yaml`.
 
@@ -842,7 +842,7 @@ docker compose config --services
 docker compose config --images
 ```
 
-![Validasi Statis dan Konfigurasi Compose](assets/bab-9-/assets/prak-10.png)
+![Validasi Statis dan Konfigurasi Compose](assets/bab-9/assets/prak-10.png)
 
 ## 9.8 Pembangunan Image dan Aktivasi Layanan Laboratorium
 
@@ -852,7 +852,7 @@ Image aplikasi Flask dibangun menggunakan `docker compose build --pull app` untu
 docker compose build --pull app
 ```
 
-![Build Image Aplikasi Flask](assets/bab-9-/assets/prak-11.png)
+![Build Image Aplikasi Flask](assets/bab-9/assets/prak-11.png)
 
 Setelah image berhasil dibangun, seluruh layanan dijalankan di latar belakang menggunakan `docker compose up -d` dan diperiksa status kesehatannya dengan `docker compose ps`.
 
@@ -860,13 +860,13 @@ Setelah image berhasil dibangun, seluruh layanan dijalankan di latar belakang me
 docker compose up -d
 ```
 
-![Aktivasi Layanan Docker Compose](assets/bab-9-/assets/prak-12.png)
+![Aktivasi Layanan Docker Compose](assets/bab-9/assets/prak-12.png)
 
 ```bash
 docker compose ps
 ```
 
-![Status Kontainer Docker Compose](assets/bab-9-/assets/prak-13.png)
+![Status Kontainer Docker Compose](assets/bab-9/assets/prak-13.png)
 
 Log kontainer `keycloak` diperiksa untuk memverifikasi bahwa proses impor otomatis realm `devsecops-lab` dari `/opt/keycloak/data/import/devsecops-lab-realm.json` berhasil diselesaikan tanpa galat.
 
@@ -874,7 +874,7 @@ Log kontainer `keycloak` diperiksa untuk memverifikasi bahwa proses impor otomat
 docker compose logs --tail 100 keycloak
 ```
 
-![Log Impor Realm Keycloak](assets/bab-9-/assets/prak-14.png)
+![Log Impor Realm Keycloak](assets/bab-9/assets/prak-14.png)
 
 Pengujian kesiapan titik akhir kesehatan Keycloak (`:9000/health/ready`), aplikasi Flask (`:5000/healthz`), serta metadata penemuan OpenID Connect (`/.well-known/openid-configuration`) dijalankan untuk memastikan seluruh layanan siap melayani autentikasi.
 
@@ -884,31 +884,31 @@ curl --fail http://localhost:5000/healthz
 curl --fail http://keycloak.localhost:8080/realms/devsecops-lab/.well-known/openid-configuration | python3 -m json.tool | sed -n '1,30p'
 ```
 
-![Verifikasi Endpoint Kesehatan dan OpenID Configuration](assets/bab-9-/assets/prak-15.png)
+![Verifikasi Endpoint Kesehatan dan OpenID Configuration](assets/bab-9/assets/prak-15.png)
 
 ## 9.9 Pengujian Autentikasi SSO dan Otorisasi RBAC
 
 Pengujian fungsional dilakukan melalui peramban dengan melakukan autentikasi sebagai pengguna `mahasiswa1` (yang hanya memiliki peran `viewer`). Halaman utama menampilkan klaim identitas yang berhasil divalidasi dari token OIDC.
 
-![Identitas Tervalidasi Pengguna mahasiswa1](assets/bab-9-/assets/prak-16.png)
+![Identitas Tervalidasi Pengguna mahasiswa1](assets/bab-9/assets/prak-16.png)
 
 Saat pengguna `mahasiswa1` mengakses endpoint `/viewer`, server mengembalikan respons HTTP 200 dengan pesan `Role viewer diterima.`.
 
-![Akses Endpoint Viewer oleh mahasiswa1](assets/bab-9-/assets/prak-17.png)
+![Akses Endpoint Viewer oleh mahasiswa1](assets/bab-9/assets/prak-17.png)
 
 Sebaliknya, ketika `mahasiswa1` mencoba mengakses endpoint `/admin`, mekanisme RBAC menolak permintaan tersebut dengan kode status HTTP 403 (`{"error":"forbidden","required_role":"admin"}`).
 
-![Penolakan Akses Endpoint Admin oleh mahasiswa1](assets/bab-9-/assets/prak-18.png)
+![Penolakan Akses Endpoint Admin oleh mahasiswa1](assets/bab-9/assets/prak-18.png)
 
 Selanjutnya dilakukan **Logout SSO** dan autentikasi ulang menggunakan akun `adminlab` yang memiliki peran `viewer` dan `admin`.
 
-![Identitas Tervalidasi Pengguna adminlab](assets/bab-9-/assets/prak-19.png)
+![Identitas Tervalidasi Pengguna adminlab](assets/bab-9/assets/prak-19.png)
 
 Dengan peran yang dimiliki, pengguna `adminlab` berhasil mengakses endpoint `/viewer` maupun endpoint `/admin` dengan respons HTTP 200.
 
-![Akses Endpoint Viewer oleh adminlab](assets/bab-9-/assets/prak-20.png)
+![Akses Endpoint Viewer oleh adminlab](assets/bab-9/assets/prak-20.png)
 
-![Akses Endpoint Admin oleh adminlab](assets/bab-9-/assets/prak-21.png)
+![Akses Endpoint Admin oleh adminlab](assets/bab-9/assets/prak-21.png)
 
 ## 9.10 Pengujian Negatif, Hardening, Persistensi, dan Pengumpulan Bukti
 
@@ -918,7 +918,7 @@ Pengujian negatif dijalankan menggunakan skrip `./scripts/negative-tests.sh` unt
 ./scripts/negative-tests.sh
 ```
 
-![Hasil Pengujian Negatif Otomatis](assets/bab-9-/assets/prak-22.png)
+![Hasil Pengujian Negatif Otomatis](assets/bab-9/assets/prak-22.png)
 
 Selanjutnya dilakukan inspeksi *hardening* pada kontainer `app` untuk memastikan kontainer berjalan sebagai `uid=10001(appuser)`, memiliki sistem berkas utama bersifat *read-only* (`ReadOnly=true`), `CapDrop=["ALL"]`, serta hanya mengizinkan penulisan sementara pada direktori `/tmp`.
 
@@ -929,7 +929,7 @@ docker compose exec app sh -c 'touch /should-fail'
 docker compose exec app sh -c 'touch /tmp/allowed && test -f /tmp/allowed'
 ```
 
-![Verifikasi Hardening Kontainer Aplikasi](assets/bab-9-/assets/prak-23.png)
+![Verifikasi Hardening Kontainer Aplikasi](assets/bab-9/assets/prak-23.png)
 
 Persistensi data *realm* pada volume PostgreSQL diuji dengan melakukan *restart* pada layanan `keycloak` dan memastikan titik akhir konfigurasi OpenID `devsecops-lab` tetap tersedia.
 
@@ -939,7 +939,7 @@ docker compose restart keycloak
 curl --fail http://keycloak.localhost:8080/realms/devsecops-lab/.well-known/openid-configuration >/dev/null
 ```
 
-![Pengujian Persistensi Realm Setelah Restart Keycloak](assets/bab-9-/assets/prak-24.png)
+![Pengujian Persistensi Realm Setelah Restart Keycloak](assets/bab-9/assets/prak-24.png)
 
 Seluruh bukti pengujian dikumpulkan secara otomatis melalui skrip `./scripts/collect-evidence.sh` dan dibuatkan manifes integritas berkas `reports-manifest-sha256.txt`.
 
@@ -949,7 +949,7 @@ find reports -maxdepth 1 -type f -printf '%f\n' 2>/dev/null | sort
 sha256sum reports/* > reports-manifest-sha256.txt
 ```
 
-![Pengumpulan Evidence dan Manifes SHA-256](assets/bab-9-/assets/prak-25.png)
+![Pengumpulan Evidence dan Manifes SHA-256](assets/bab-9/assets/prak-25.png)
 
 ## 9.11 Pembersihan Lingkungan Praktikum
 
