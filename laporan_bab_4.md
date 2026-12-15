@@ -10,7 +10,7 @@ cd bab-4
 la -a
 ```
 
-![Struktur direktori kerja bab-4](assets/bab-4-/assets/prak-1.png)
+![Struktur direktori kerja bab-4](assets/bab-4/assets/prak-1.png)
 
 ## 4.2 Pembuatan Sertifikat SSL/TLS Self-Signed
 
@@ -84,7 +84,7 @@ networks:
     driver: bridge
 ```
 
-![Konfigurasi compose.yaml](assets/bab-4-/assets/prak-2.png)
+![Konfigurasi compose.yaml](assets/bab-4/assets/prak-2.png)
 
 ## 4.4 Konfigurasi Reverse Proxy Nginx dan Layanan Apache
 
@@ -136,7 +136,7 @@ server {
 }
 ```
 
-![Konfigurasi default.conf Nginx](assets/bab-4-/assets/prak-3.png)
+![Konfigurasi default.conf Nginx](assets/bab-4/assets/prak-3.png)
 
 ### 4.4.2 Halaman Web Statis Apache (`apache/sites/index.html`)
 
@@ -163,7 +163,7 @@ nano apache/sites/index.html
 </html>
 ```
 
-![Kode sumber index.html Apache](assets/bab-4-/assets/prak-4.png)
+![Kode sumber index.html Apache](assets/bab-4/assets/prak-4.png)
 
 ## 4.5 Pengembangan Layanan Backend Flask dan Dockerfile
 
@@ -182,7 +182,7 @@ Flask==3.1.2
 gunicorn==23.0.0
 ```
 
-![Isi berkas requirements.txt](assets/bab-4-/assets/prak-5.png)
+![Isi berkas requirements.txt](assets/bab-4/assets/prak-5.png)
 
 ### 4.5.2 Kode Sumber Aplikasi (`app/app.py`)
 
@@ -215,7 +215,7 @@ def health():
     return jsonify(status="healthy"), 200
 ```
 
-![Kode sumber app.py](assets/bab-4-/assets/prak-6.png)
+![Kode sumber app.py](assets/bab-4/assets/prak-6.png)
 
 ### 4.5.3 Konfigurasi Image Kontainer (`app/Dockerfile`)
 
@@ -239,7 +239,7 @@ EXPOSE 5000
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
 ```
 
-![Konfigurasi Dockerfile](assets/bab-4-/assets/prak-7.png)
+![Konfigurasi Dockerfile](assets/bab-4/assets/prak-7.png)
 
 ## 4.6 Validasi Sintaks dan Aktivasi Layanan
 
@@ -249,7 +249,7 @@ Validasi struktur konfigurasi Docker Compose dijalankan menggunakan perintah `do
 docker compose config --services
 ```
 
-![Validasi layanan Docker Compose](assets/bab-4-/assets/prak-8.png)
+![Validasi layanan Docker Compose](assets/bab-4/assets/prak-8.png)
 
 Selanjutnya, pembangunan image dan aktivasi seluruh kontainer di latar belakang dijalankan dengan `docker compose up -d --build`. Ketiga kontainer berhasil aktif dengan layanan `bab-4-flask-app-1` mencapai status `Healthy`.
 
@@ -257,7 +257,7 @@ Selanjutnya, pembangunan image dan aktivasi seluruh kontainer di latar belakang 
 docker compose up -d --build
 ```
 
-![Aktivasi kontainer Docker Compose](assets/bab-4-/assets/prak-9.png)
+![Aktivasi kontainer Docker Compose](assets/bab-4/assets/prak-9.png)
 
 Status operasional layanan diverifikasi melalui `docker compose ps`, yang menunjukkan `bab-4-proxy-1` melayani port `127.0.0.1:8080->80/tcp` dan `127.0.0.1:8443->443/tcp`, sedangkan `bab-4-apache-web-1` dan `bab-4-flask-app-1` berjalan secara internal.
 
@@ -265,7 +265,7 @@ Status operasional layanan diverifikasi melalui `docker compose ps`, yang menunj
 docker compose ps
 ```
 
-![Status operasional layanan](assets/bab-4-/assets/prak-10.png)
+![Status operasional layanan](assets/bab-4/assets/prak-10.png)
 
 ## 4.7 Pengujian Pengalihan HTTP, Terminasi TLS, dan Perutean Reverse Proxy
 
@@ -275,7 +275,7 @@ docker compose ps
 curl -I http://localhost:8080/
 ```
 
-![Pengujian redirect HTTP 301](assets/bab-4-/assets/prak-11.png)
+![Pengujian redirect HTTP 301](assets/bab-4/assets/prak-11.png)
 
 2. **Pengujian Akses HTTPS ke Rute Utama (`/`)**: Permintaan `curl -k -i https://localhost:8443/` mengembalikan `HTTP/1.1 200 OK`, header keamanan HTTP (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`), serta halaman HTML milik layanan Apache.
 
@@ -283,7 +283,7 @@ curl -I http://localhost:8080/
 curl -k -i https://localhost:8443/
 ```
 
-![Pengujian akses HTTPS rute utama](assets/bab-4-/assets/prak-12.png)
+![Pengujian akses HTTPS rute utama](assets/bab-4/assets/prak-12.png)
 
 3. **Pengujian Akses HTTPS ke API Backend (`/api/`)**: Permintaan `curl -k https://localhost:8443/api/` mengembalikan respons JSON dari layanan `flask-app` dengan nilai `"forwarded_proto": "https"`.
 
@@ -291,7 +291,7 @@ curl -k -i https://localhost:8443/
 curl -k https://localhost:8443/api/
 ```
 
-![Pengujian endpoint /api/](assets/bab-4-/assets/prak-13.png)
+![Pengujian endpoint /api/](assets/bab-4/assets/prak-13.png)
 
 4. **Pengujian Endpoint Kesehatan Melalui Reverse Proxy (`/api/health`)**: Permintaan `curl -k -i https://localhost:8443/api/health` mengembalikan kode status `HTTP/1.1 200 OK` disertai header keamanan HTTP yang dikonfigurasi pada Nginx.
 
@@ -299,7 +299,7 @@ curl -k https://localhost:8443/api/
 curl -k -i https://localhost:8443/api/health
 ```
 
-![Pengujian endpoint /api/health](assets/bab-4-/assets/prak-14.png)
+![Pengujian endpoint /api/health](assets/bab-4/assets/prak-14.png)
 
 5. **Verifikasi Negosiasi Protokol TLS**: Pengujian dengan `openssl s_client` mengonfirmasi bahwa negosiasi koneksi terenkripsi berhasil terjalin menggunakan protokol `TLSv1.3` dengan *ciphersuite* `TLS_AES_256_GCM_SHA384` dan sertifikat `CN = localhost, O = DevSecOps Docker Lab`.
 
@@ -310,7 +310,7 @@ openssl s_client \
   -brief </dev/null
 ```
 
-![Verifikasi negosiasi TLSv1.3](assets/bab-4-/assets/prak-15.png)
+![Verifikasi negosiasi TLSv1.3](assets/bab-4/assets/prak-15.png)
 
 ## 4.8 Pemeriksaan Isolasi Layanan dan Audit Log Nginx
 
@@ -322,7 +322,7 @@ Pemeriksaan kembali dengan `docker compose ps` mengonfirmasi tidak adanya port h
 docker compose ps
 ```
 
-![Verifikasi isolasi port pada docker compose ps](assets/bab-4-/assets/prak-16.png)
+![Verifikasi isolasi port pada docker compose ps](assets/bab-4/assets/prak-16.png)
 
 Konektivitas internal dari dalam kontainer `proxy` menuju nama layanan `apache-web` dan `flask-app` diuji menggunakan perintah `docker compose exec`:
 
@@ -330,13 +330,13 @@ Konektivitas internal dari dalam kontainer `proxy` menuju nama layanan `apache-w
 docker compose exec proxy wget -qO- http://apache-web/
 ```
 
-![Uji komunikasi internal proxy ke apache-web](assets/bab-4-/assets/prak-17.png)
+![Uji komunikasi internal proxy ke apache-web](assets/bab-4/assets/prak-17.png)
 
 ```bash
 docker compose exec proxy wget -qO- http://flask-app:5000/health
 ```
 
-![Uji komunikasi internal proxy ke flask-app](assets/bab-4-/assets/prak-18.png)
+![Uji komunikasi internal proxy ke flask-app](assets/bab-4/assets/prak-18.png)
 
 Selanjutnya, dilakukan pemeriksaan pada berkas log persisten Nginx di direktori host `logs/nginx/access.log` dan `logs/nginx/error.log`. Catatan `access.log` merekam seluruh riwayat permintaan pengujian (kode `301` dan `200`), sedangkan `error.log` hanya menampilkan pesan inisialisasi `[notice]` tanpa adanya galat.
 
@@ -344,13 +344,13 @@ Selanjutnya, dilakukan pemeriksaan pada berkas log persisten Nginx di direktori 
 tail -n 20 logs/nginx/access.log
 ```
 
-![Pemeriksaan logs/nginx/access.log](assets/bab-4-/assets/prak-19.png)
+![Pemeriksaan logs/nginx/access.log](assets/bab-4/assets/prak-19.png)
 
 ```bash
 tail -n 20 logs/nginx/error.log
 ```
 
-![Pemeriksaan logs/nginx/error.log](assets/bab-4-/assets/prak-20.png)
+![Pemeriksaan logs/nginx/error.log](assets/bab-4/assets/prak-20.png)
 
 ## 4.9 Ringkasan Hasil Validasi dan Pembersihan Lingkungan
 
