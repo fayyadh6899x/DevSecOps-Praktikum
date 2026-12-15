@@ -9,7 +9,7 @@ cd ~/docker-lab-github/bab-6-pmb/pmb-devsecops-lab
 pwd
 ```
 
-![Verifikasi direktori kerja bab-6-pmb](assets/bab-6/assets-pmb/prak-1.png)
+![Verifikasi direktori kerja bab-6-pmb](assets/bab-6-pmb/assets-pmb/prak-1.png)
 
 Selanjutnya, berkas `.gitignore` diperiksa untuk memastikan kredensial lingkungan (`.env`), laporan hasil pengujian (`reports/*` kecuali `.gitkeep`), berkas log sementara (`*.log`), dan artefak Python tidak ter-commit ke repositori Git.
 
