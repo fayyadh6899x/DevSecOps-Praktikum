@@ -12,7 +12,7 @@ cd ~/docker-lab/bab-6
 ls
 ```
 
-![Pembuatan struktur direktori kerja Bab 6](bab-6-grafana/assets-grafana/prak-1.png)
+![Pembuatan struktur direktori kerja Bab 6](assets/bab-6-grafana/assets-grafana/prak-1.png)
 
 ## 6.2 Konfigurasi Variabel Lingkungan dan Perlindungan Berkas Sensitif
 
