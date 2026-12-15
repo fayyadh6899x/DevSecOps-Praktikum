@@ -31,7 +31,7 @@ __pycache__/
 cookies.txt
 ```
 
-![Konfigurasi .gitignore](assets/bab-6/assets-pmb/prak-2.png)
+![Konfigurasi .gitignore](assets/bab-6-pmb/assets-pmb/prak-2.png)
 
 ## 6.2 Arsitektur Layanan (`compose.yaml`) dan Struktur Proyek
 
@@ -257,13 +257,13 @@ Kelengkapan berkas proyek dan validasi nama layanan diverifikasi menggunakan `fi
 find . -maxdepth 3 -type f | sort
 ```
 
-![Struktur lengkap direktori proyek pmb-devsecops-lab](assets/bab-6/assets-pmb/prak-3.png)
+![Struktur lengkap direktori proyek pmb-devsecops-lab](assets/bab-6-pmb/assets-pmb/prak-3.png)
 
 ```bash
 docker compose config --services
 ```
 
-![Daftar enam layanan aktif pada compose.yaml](assets/bab-6/assets-pmb/prak-4.png)
+![Daftar enam layanan aktif pada compose.yaml](assets/bab-6-pmb/assets-pmb/prak-4.png)
 
 ## 6.3 Inisialisasi Kredensial (`setup.sh`) dan Validasi Statis (`validate.sh`)
 
@@ -304,9 +304,9 @@ echo "[INFO] Berikutnya: make validate && make up"
 ./scripts/setup.sh
 ```
 
-![Tampilan skrip setup.sh](assets/bab-6/assets-pmb/prak-5.png)
+![Tampilan skrip setup.sh](assets/bab-6-pmb/assets-pmb/prak-5.png)
 
-![Keluaran eksekusi setup.sh](assets/bab-6/assets-pmb/prak-7.png)
+![Keluaran eksekusi setup.sh](assets/bab-6-pmb/assets-pmb/prak-7.png)
 
 Selanjutnya, skrip `./scripts/validate.sh` menjalankan pemeriksaan sintaks Bash/Shell, kompilasi kode Python, verifikasi skema YAML `compose.yaml`, *unit test* modul `test_common.py`, serta validasi `docker compose config`.
 
@@ -349,9 +349,9 @@ echo "[PASS] Validasi statis selesai."
 ./scripts/validate.sh
 ```
 
-![Tampilan skrip validate.sh](assets/bab-6/assets-pmb/prak-6.png)
+![Tampilan skrip validate.sh](assets/bab-6-pmb/assets-pmb/prak-6.png)
 
-![Keluaran eksekusi validate.sh](assets/bab-6/assets-pmb/prak-8.png)
+![Keluaran eksekusi validate.sh](assets/bab-6-pmb/assets-pmb/prak-8.png)
 
 ## 6.4 Aktivasi Layanan dan Pemeriksaan Kesiapan Endpoint
 
@@ -361,27 +361,27 @@ Seluruh kontainer dibangun dan dijalankan di latar belakang menggunakan `docker 
 docker compose up -d --build
 ```
 
-![Aktivasi enam layanan pmb-lab](assets/bab-6/assets-pmb/prak-9.png)
+![Aktivasi enam layanan pmb-lab](assets/bab-6-pmb/assets-pmb/prak-9.png)
 
 ```bash
 docker compose ps
 ```
 
-![Pemeriksaan status kontainer melalui docker compose ps](assets/bab-6/assets-pmb/prak-10.png)
+![Pemeriksaan status kontainer melalui docker compose ps](assets/bab-6-pmb/assets-pmb/prak-10.png)
 
 ```bash
 curl -fsS http://127.0.0.1:8080/healthz
 ```
 
-![Respons healthz dari registration-api](assets/bab-6/assets-pmb/prak-11.png)
+![Respons healthz dari registration-api](assets/bab-6-pmb/assets-pmb/prak-11.png)
 
 ```bash
 curl -fsS http://127.0.0.1:2020/api/v1/health
 ```
 
-![Respons health dari Fluent Bit API](assets/bab-6/assets-pmb/prak-12.png)
+![Respons health dari Fluent Bit API](assets/bab-6-pmb/assets-pmb/prak-12.png)
 
-![Halaman login Portal Pendaftaran Mahasiswa Baru](assets/bab-6/assets-pmb/prak-13.png)
+![Halaman login Portal Pendaftaran Mahasiswa Baru](assets/bab-6-pmb/assets-pmb/prak-13.png)
 
 ## 6.5 Pengujian Skenario Alur Normal dan Skenario Insiden (`timeout`)
 
@@ -393,11 +393,11 @@ Pengujian alur normal dijalankan secara otomatis melalui `./scripts/demo-normal.
 ./scripts/demo-normal.sh
 ```
 
-![Hasil eksekusi otomatis demo-normal.sh](assets/bab-6/assets-pmb/prak-14.png)
+![Hasil eksekusi otomatis demo-normal.sh](assets/bab-6-pmb/assets-pmb/prak-14.png)
 
-![Pengisian formulir pendaftaran manual pada mode normal](assets/bab-6/assets-pmb/prak-15.png)
+![Pengisian formulir pendaftaran manual pada mode normal](assets/bab-6-pmb/assets-pmb/prak-15.png)
 
-![Halaman status verifikasi menampilkan status VERIFIED](assets/bab-6/assets-pmb/prak-16.png)
+![Halaman status verifikasi menampilkan status VERIFIED](assets/bab-6-pmb/assets-pmb/prak-16.png)
 
 ### 6.5.2 Skenario Insiden Gangguan (`FAILED` / `VERIFY-TIMEOUT`)
 
@@ -407,11 +407,11 @@ Untuk menguji ketahanan sistem serta keterlacakan insiden, diaktifkan simulasi g
 ./scripts/demo-incident.sh
 ```
 
-![Hasil eksekusi otomatis demo-incident.sh](assets/bab-6/assets-pmb/prak-17.png)
+![Hasil eksekusi otomatis demo-incident.sh](assets/bab-6-pmb/assets-pmb/prak-17.png)
 
-![Pengiriman pendaftaran manual saat mode insiden timeout aktif](assets/bab-6/assets-pmb/prak-18.png)
+![Pengiriman pendaftaran manual saat mode insiden timeout aktif](assets/bab-6-pmb/assets-pmb/prak-18.png)
 
-![Halaman status verifikasi menampilkan status FAILED dan kode VERIFY-TIMEOUT](assets/bab-6/assets-pmb/prak-19.png)
+![Halaman status verifikasi menampilkan status FAILED dan kode VERIFY-TIMEOUT](assets/bab-6-pmb/assets-pmb/prak-19.png)
 
 Setelah pengujian insiden selesai, mode gangguan dikembalikan ke normal melalui `./scripts/set-incident.sh none`.
 
@@ -426,13 +426,13 @@ docker compose exec -T app-db \
   -c 'SELECT public_id, status, attempt, failure_code, request_id FROM registrations ORDER BY submitted_at DESC;'
 ```
 
-![Daftar transaksi dan request_id pada app-db](assets/bab-6/assets-pmb/prak-20.png)
+![Daftar transaksi dan request_id pada app-db](assets/bab-6-pmb/assets-pmb/prak-20.png)
 
 ```bash
 nano queries/incident-analysis.sql
 ```
 
-![Konfigurasi variabel investigated_request_id pada incident-analysis.sql](assets/bab-6/assets-pmb/prak-21.png)
+![Konfigurasi variabel investigated_request_id pada incident-analysis.sql](assets/bab-6-pmb/assets-pmb/prak-21.png)
 
 ```bash
 docker compose exec -T log-db \
@@ -440,7 +440,7 @@ docker compose exec -T log-db \
   --file=/dev/stdin < queries/incident-analysis.sql
 ```
 
-![Hasil rekonstruksi lini masa kejadian berdasarkan request_id](assets/bab-6/assets-pmb/prak-22.png)
+![Hasil rekonstruksi lini masa kejadian berdasarkan request_id](assets/bab-6-pmb/assets-pmb/prak-22.png)
 
 Hasil kueri memperlihatkan lini masa lengkap dari satu `request_id` lintas layanan (`registration-api` dan `verification-worker`), dimulai dari `registration_submitted`, `http_request`, `verification_started`, tiga kali `verification_retry` berlevel `WARN`, hingga ditutup oleh `dependency_timeout` berlevel `ERROR` dengan `error_code = VERIFY-TIMEOUT`.
 
@@ -454,14 +454,14 @@ Skrip `./scripts/verify.sh` memastikan seluruh layanan sehat, ketersediaan rekam
 ./scripts/verify.sh
 ```
 
-![Keluaran verifikasi menyeluruh melalui verify.sh](assets/bab-6/assets-pmb/prak-23.png)
+![Keluaran verifikasi menyeluruh melalui verify.sh](assets/bab-6-pmb/assets-pmb/prak-23.png)
 
 ```bash
 docker compose run --rm --no-deps registration-api \
   python -m unittest discover -s tests -v
 ```
 
-![Hasil pengujian unit test redaction dan validasi request_id](assets/bab-6/assets-pmb/prak-24.png)
+![Hasil pengujian unit test redaction dan validasi request_id](assets/bab-6-pmb/assets-pmb/prak-24.png)
 
 ### 6.7.2 Pengujian Ketahanan Buffering Fluent Bit
 
@@ -473,15 +473,15 @@ Untuk membuktikan keandalan penyimpanan sementara (*filesystem buffering*) pada 
 4. Kontainer `log-db` diaktifkan kembali menggunakan `docker compose start log-db`.
 5. Jumlah rekaman pada `logs.fluentbit` meningkat menjadi **1.817 baris**, yang membuktikan bahwa seluruh log selama periode gangguan tersimpan aman di buffer Fluent Bit dan terkirim ulang secara otomatis setelah basis data log pulih.
 
-![Jumlah awal record pada logs.fluentbit sebelum stop log-db](assets/bab-6/assets-pmb/prak-25.png)
+![Jumlah awal record pada logs.fluentbit sebelum stop log-db](assets/bab-6-pmb/assets-pmb/prak-25.png)
 
-![Penghentian sementara layanan log-db](assets/bab-6/assets-pmb/prak-26.png)
+![Penghentian sementara layanan log-db](assets/bab-6-pmb/assets-pmb/prak-26.png)
 
-![Transaksi baru dikirim saat log-db sedang berhenti](assets/bab-6/assets-pmb/prak-27.png)
+![Transaksi baru dikirim saat log-db sedang berhenti](assets/bab-6-pmb/assets-pmb/prak-27.png)
 
-![Aktivasi kembali layanan log-db](assets/bab-6/assets-pmb/prak-28.png)
+![Aktivasi kembali layanan log-db](assets/bab-6-pmb/assets-pmb/prak-28.png)
 
-![Peningkatan jumlah record logs.fluentbit setelah log-db aktif kembali](assets/bab-6/assets-pmb/prak-29.png)
+![Peningkatan jumlah record logs.fluentbit setelah log-db aktif kembali](assets/bab-6-pmb/assets-pmb/prak-29.png)
 
 ### 6.7.3 Pengumpulan Artefak Bukti (`collect-evidence.sh`)
 
@@ -492,9 +492,9 @@ Artefak bukti audit dikumpulkan ke dalam direktori `reports/` menggunakan `./scr
 ls -a reports/
 ```
 
-![Eksekusi skrip collect-evidence.sh](assets/bab-6/assets-pmb/prak-30.png)
+![Eksekusi skrip collect-evidence.sh](assets/bab-6-pmb/assets-pmb/prak-30.png)
 
-![Daftar lima berkas bukti yang dihasilkan di direktori reports/](assets/bab-6/assets-pmb/prak-31.png)
+![Daftar lima berkas bukti yang dihasilkan di direktori reports/](assets/bab-6-pmb/assets-pmb/prak-31.png)
 
 ## 6.8 Ringkasan Hasil Validasi dan Pembersihan Lingkungan
 
