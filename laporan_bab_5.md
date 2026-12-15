@@ -10,7 +10,7 @@ cd bab-5
 la -a
 ```
 
-![Struktur direktori kerja bab-5](assets/bab-5-/assets/prak-1.png)
+![Struktur direktori kerja bab-5](assets/bab-5/assets/prak-1.png)
 
 ## 5.2 Konfigurasi Variabel Lingkungan dan Perlindungan Berkas Sensitif
 
@@ -30,7 +30,7 @@ PGADMIN_DEFAULT_EMAIL=admin@example.local
 PGADMIN_DEFAULT_PASSWORD=admin123
 ```
 
-![Konfigurasi .env.example](assets/bab-5-/assets/prak-2.png)
+![Konfigurasi .env.example](assets/bab-5/assets/prak-2.png)
 
 Berkas templat tersebut kemudian disalin menjadi `.env` dan diperketat hak aksesnya menggunakan `chmod 600` agar hanya dapat dibaca dan diubah oleh pemiliknya. Selanjutnya, dibuat berkas `.gitignore` untuk mencegah pelacakan berkas `.env` serta seluruh hasil *backup* (`*.dump`, `*.sha256`, `*.log`) ke repositori Git.
 
@@ -49,7 +49,7 @@ backup/*.sha256
 backup/*.log
 ```
 
-![Konfigurasi .gitignore](assets/bab-5-/assets/prak-3.png)
+![Konfigurasi .gitignore](assets/bab-5/assets/prak-3.png)
 
 ## 5.3 Konfigurasi Orkestrasi Layanan (`compose.yaml`)
 
@@ -112,7 +112,7 @@ networks:
     driver: bridge
 ```
 
-![Konfigurasi compose.yaml](assets/bab-5-/assets/prak-4.png)
+![Konfigurasi compose.yaml](assets/bab-5/assets/prak-4.png)
 
 ## 5.4 Skrip Inisialisasi SQL dan Konfigurasi Server pgAdmin
 
@@ -142,7 +142,7 @@ CREATE INDEX IF NOT EXISTS idx_students_name
     ON students (name);
 ```
 
-![Skrip inisialisasi init/01-schema.sql](assets/bab-5-/assets/prak-5.png)
+![Skrip inisialisasi init/01-schema.sql](assets/bab-5/assets/prak-5.png)
 
 ### 5.4.2 Konfigurasi Server Otomatis pgAdmin (`pgadmin/servers.json`)
 
@@ -170,7 +170,7 @@ nano pgadmin/servers.json
 }
 ```
 
-![Konfigurasi pgadmin/servers.json](assets/bab-5-/assets/prak-6.png)
+![Konfigurasi pgadmin/servers.json](assets/bab-5/assets/prak-6.png)
 
 ## 5.5 Pembuatan Skrip Otomatisasi Backup dan Restore
 
@@ -213,7 +213,7 @@ echo "[PASS] Backup: $dump_file"
 echo "[PASS] Checksum: $checksum_file"
 ```
 
-![Skrip scripts/backup.sh](assets/bab-5-/assets/prak-7.png)
+![Skrip scripts/backup.sh](assets/bab-5/assets/prak-7.png)
 
 ### 5.5.2 Skrip Pengujian Pemulihan (`scripts/restore-test.sh`)
 
@@ -264,7 +264,7 @@ docker compose exec -T postgres-db \
 echo "[PASS] Restore berhasil ke database: $restore_database"
 ```
 
-![Skrip scripts/restore-test.sh](assets/bab-5-/assets/prak-8.png)
+![Skrip scripts/restore-test.sh](assets/bab-5/assets/prak-8.png)
 
 Setelah kedua skrip selesai dibuat, diberikan izin eksekusi menggunakan `chmod +x` dan diverifikasi kelengkapan seluruh struktur berkas proyek dengan perintah `find`.
 
@@ -273,7 +273,7 @@ chmod +x scripts/backup.sh scripts/restore-test.sh
 find . -maxdepth 3 -type f | sort
 ```
 
-![Verifikasi struktur berkas proyek](assets/bab-5-/assets/prak-9.png)
+![Verifikasi struktur berkas proyek](assets/bab-5/assets/prak-9.png)
 
 ## 5.6 Validasi Konfigurasi, Aktivasi Layanan, dan Pengujian pgAdmin
 
@@ -283,7 +283,7 @@ Validasi struktur `compose.yaml` dijalankan menggunakan `docker compose config -
 docker compose config --services
 ```
 
-![Validasi layanan Docker Compose](assets/bab-5-/assets/prak-10.png)
+![Validasi layanan Docker Compose](assets/bab-5/assets/prak-10.png)
 
 Selanjutnya, layanan dijalankan di latar belakang dengan `docker compose up -d` dan diperiksa status kesehatannya melalui `docker compose ps`. Kontainer `bab-5-postgres-db-1` aktif dengan status `healthy` pada port `127.0.0.1:5432`, sedangkan `bab-5-pgadmin-1` aktif pada port `127.0.0.1:5050`.
 
@@ -292,13 +292,13 @@ docker compose up -d
 docker compose ps
 ```
 
-![Status layanan Docker Compose](assets/bab-5-/assets/prak-11.png)
+![Status layanan Docker Compose](assets/bab-5/assets/prak-11.png)
 
 Antarmuka web pgAdmin diakses melalui peramban pada alamat `http://localhost:5050` untuk memverifikasi halaman autentikasi serta dasbor utama yang memuat grup server **Laboratorium DevSecOps** dari berkas `servers.json`.
 
-![Halaman login pgAdmin](assets/bab-5-/assets/prak-12.png)
+![Halaman login pgAdmin](assets/bab-5/assets/prak-12.png)
 
-![Dasbor utama pgAdmin](assets/bab-5-/assets/prak-13.png)
+![Dasbor utama pgAdmin](assets/bab-5/assets/prak-13.png)
 
 ## 5.7 Verifikasi Skema Awal dan Pengujian Persistensi Volume
 
@@ -310,7 +310,7 @@ docker compose exec -T postgres-db \
   -c "\dt"
 ```
 
-![Verifikasi daftar tabel pada labdb](assets/bab-5-/assets/prak-14.png)
+![Verifikasi daftar tabel pada labdb](assets/bab-5/assets/prak-14.png)
 
 ```bash
 docker compose exec -T postgres-db \
@@ -318,7 +318,7 @@ docker compose exec -T postgres-db \
   -c "SELECT id, nrp, name, created_at FROM students ORDER BY id;"
 ```
 
-![Verifikasi data awal tabel students](assets/bab-5-/assets/prak-15.png)
+![Verifikasi data awal tabel students](assets/bab-5/assets/prak-15.png)
 
 Untuk menguji persistensi data pada Docker Volume (`pg-data`), disisipkan satu baris data baru (`31230003` - `Mahasiswa Tiga`), kemudian seluruh kontainer dan jaringan dihentikan menggunakan `docker compose down` dan diaktifkan kembali menggunakan `docker compose up -d`.
 
@@ -328,19 +328,19 @@ docker compose exec -T postgres-db \
   -c "INSERT INTO students(nrp, name) VALUES ('31230003', 'Mahasiswa Tiga') ON CONFLICT DO NOTHING;"
 ```
 
-![Penyisipan data uji persistensi](assets/bab-5-/assets/prak-16.png)
+![Penyisipan data uji persistensi](assets/bab-5/assets/prak-16.png)
 
 ```bash
 docker compose down
 ```
 
-![Penghentian layanan dengan docker compose down](assets/bab-5-/assets/prak-17.png)
+![Penghentian layanan dengan docker compose down](assets/bab-5/assets/prak-17.png)
 
 ```bash
 docker compose up -d
 ```
 
-![Aktivasi ulang layanan dengan docker compose up -d](assets/bab-5-/assets/prak-18.png)
+![Aktivasi ulang layanan dengan docker compose up -d](assets/bab-5/assets/prak-18.png)
 
 Setelah layanan kembali aktif, kueri `SELECT` dijalankan ulang dan mengonfirmasi bahwa ketiga rekaman mahasiswa tetap tersimpan utuh di dalam volume persisten `pg-data`.
 
@@ -350,7 +350,7 @@ docker compose exec -T postgres-db \
   -c "SELECT nrp, name FROM students ORDER BY nrp;"
 ```
 
-![Verifikasi persistensi data setelah siklus down dan up](assets/bab-5-/assets/prak-19.png)
+![Verifikasi persistensi data setelah siklus down dan up](assets/bab-5/assets/prak-19.png)
 
 ## 5.8 Pengujian Otomatisasi Backup, Restore, dan Monitoring Dasar
 
@@ -362,7 +362,7 @@ ls -lh backup/
 sha256sum --check backup/*.dump.sha256
 ```
 
-![Eksekusi backup dan verifikasi SHA-256](assets/bab-5-/assets/prak-20.png)
+![Eksekusi backup dan verifikasi SHA-256](assets/bab-5/assets/prak-20.png)
 
 Selanjutnya, dilakukan pengujian pemulihan data menggunakan berkas cadangan terbaru ke basis data uji `labdb_restore_test` melalui `./scripts/restore-test.sh`, lalu diverifikasi isi rekaman hasil pemulihan tersebut.
 
@@ -371,7 +371,7 @@ latest_dump="$(find backup -maxdepth 1 -name '*.dump' -type f | sort | tail -n 1
 ./scripts/restore-test.sh "$latest_dump"
 ```
 
-![Eksekusi restore-test.sh](assets/bab-5-/assets/prak-21.png)
+![Eksekusi restore-test.sh](assets/bab-5/assets/prak-21.png)
 
 ```bash
 docker compose exec -T postgres-db \
@@ -379,7 +379,7 @@ docker compose exec -T postgres-db \
   -c "SELECT nrp, name FROM students ORDER BY nrp;"
 ```
 
-![Verifikasi data hasil restore pada labdb_restore_test](assets/bab-5-/assets/prak-22.png)
+![Verifikasi data hasil restore pada labdb_restore_test](assets/bab-5/assets/prak-22.png)
 
 Pemantauan dasar operasional basis data dilakukan melalui pemeriksaan status kontainer, log layanan, kesiapan koneksi (`pg_isready`), serta daftar volume Docker yang aktif.
 
@@ -390,7 +390,7 @@ docker compose exec -T postgres-db pg_isready -U labuser -d labdb
 docker volume ls
 ```
 
-![Monitoring dasar layanan dan volume](assets/bab-5-/assets/prak-23.png)
+![Monitoring dasar layanan dan volume](assets/bab-5/assets/prak-23.png)
 
 ## 5.9 Ringkasan Hasil Validasi dan Pembersihan Lingkungan
 
