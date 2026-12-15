@@ -10,7 +10,7 @@ mkdir -p ~/docker-lab-github/bab-3/html
 cd ~/docker-lab-github/bab-3
 ```
 
-![Pembuatan Struktur Direktori Kerja Bab 3](assets/bab-3-/assets/prak-1.png)
+![Pembuatan Struktur Direktori Kerja Bab 3](assets/bab-3/assets/prak-1.png)
 
 ## 3.2 Konfigurasi Arsitektur Layanan (`compose.yaml`)
 
@@ -78,7 +78,7 @@ networks:
   backend:
 ```
 
-![Konfigurasi Docker Compose](assets/bab-3-/assets/prak-2.png)
+![Konfigurasi Docker Compose](assets/bab-3/assets/prak-2.png)
 
 ## 3.3 Pengembangan Layanan Backend Flask dan Dockerfile
 
@@ -102,7 +102,7 @@ psycopg[binary]==3.2.9
 gunicorn==23.0.0
 ```
 
-![Konfigurasi Requirements Aplikasi Python](assets/bab-3-/assets/prak-3.png)
+![Konfigurasi Requirements Aplikasi Python](assets/bab-3/assets/prak-3.png)
 
 ### 3.3.2 Kode Sumber Aplikasi (`app/app.py`)
 
@@ -167,7 +167,7 @@ def health():
         return jsonify(status="unhealthy"), 503
 ```
 
-![Kode Sumber Aplikasi Backend Flask](assets/bab-3-/assets/prak-4.png)
+![Kode Sumber Aplikasi Backend Flask](assets/bab-3/assets/prak-4.png)
 
 ### 3.3.3 Konfigurasi Image Kontainer (`app/Dockerfile`)
 
@@ -191,7 +191,7 @@ EXPOSE 5000
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
 ```
 
-![Konfigurasi Dockerfile Layanan Backend](assets/bab-3-/assets/prak-5.png)
+![Konfigurasi Dockerfile Layanan Backend](assets/bab-3/assets/prak-5.png)
 
 ## 3.4 Konfigurasi Reverse Proxy Nginx dan Konten Statis
 
@@ -231,7 +231,7 @@ server {
 }
 ```
 
-![Konfigurasi Reverse Proxy Nginx](assets/bab-3-/assets/prak-6.png)
+![Konfigurasi Reverse Proxy Nginx](assets/bab-3/assets/prak-6.png)
 
 ### 3.4.2 Halaman Web Statis (`html/static.html` / `html/index.html`)
 
@@ -257,7 +257,7 @@ nano html/index.html
 </html>
 ```
 
-![Kode Sumber Halaman Web Statis HTML](assets/bab-3-/assets/prak-7.png)
+![Kode Sumber Halaman Web Statis HTML](assets/bab-3/assets/prak-7.png)
 
 ## 3.5 Validasi Sintaks dan Aktivasi Layanan Docker Compose
 
@@ -268,7 +268,7 @@ docker compose config
 docker compose config --services
 ```
 
-![Validasi Struktur dan Daftar Layanan Docker Compose](assets/bab-3-/assets/prak-8.png)
+![Validasi Struktur dan Daftar Layanan Docker Compose](assets/bab-3/assets/prak-8.png)
 
 Selanjutnya, pembangunan image dan aktivasi seluruh layanan di latar belakang dijalankan menggunakan perintah `docker compose up -d --build`. Docker secara berurutan membentuk jaringan terisolasi `bab-3_backend` dan `bab-3_frontend`, menunggu kontainer `bab-3-db-1` mencapai status `Healthy`, lalu mengaktifkan kontainer `bab-3-app-1` dan `bab-3-web-1`.
 
@@ -276,7 +276,7 @@ Selanjutnya, pembangunan image dan aktivasi seluruh layanan di latar belakang di
 docker compose up -d --build
 ```
 
-![Pembangunan Image dan Aktivasi Layanan Kontainer](assets/bab-3-/assets/prak-9.png)
+![Pembangunan Image dan Aktivasi Layanan Kontainer](assets/bab-3/assets/prak-9.png)
 
 Status operasional seluruh layanan diverifikasi menggunakan `docker compose ps`, yang menunjukkan `bab-3-db-1` berstatus `Up (healthy)`, `bab-3-app-1` aktif pada port internal `5000/tcp`, dan `bab-3-web-1` melayani permintaan eksternal melalui pemetaan `127.0.0.1:8080->80/tcp`.
 
@@ -284,7 +284,7 @@ Status operasional seluruh layanan diverifikasi menggunakan `docker compose ps`,
 docker compose ps
 ```
 
-![Pemeriksaan Status Operasional Kontainer](assets/bab-3-/assets/prak-10.png)
+![Pemeriksaan Status Operasional Kontainer](assets/bab-3/assets/prak-10.png)
 
 ## 3.6 Pengujian Konektivitas, Health Check, dan Log Layanan
 
@@ -296,7 +296,7 @@ Pengujian integrasi penuh (*end-to-end*) dilakukan menggunakan utilitas `curl`:
 curl http://localhost:8080/
 ```
 
-![Pengujian Konektivitas Rute Utama Aplikasi](assets/bab-3-/assets/prak-11.png)
+![Pengujian Konektivitas Rute Utama Aplikasi](assets/bab-3/assets/prak-11.png)
 
 2. **Pengujian Endpoint Kesehatan (`/health`)**: Mengirimkan permintaan dengan opsi `-i` ke `http://localhost:8080/health` untuk memeriksa header respons HTTP, yang mengembalikan `HTTP/1.1 200 OK` dan payload `{"status":"healthy"}`.
 
@@ -304,7 +304,7 @@ curl http://localhost:8080/
 curl -i http://localhost:8080/health
 ```
 
-![Pengujian Endpoint Health Check](assets/bab-3-/assets/prak-12.png)
+![Pengujian Endpoint Health Check](assets/bab-3/assets/prak-12.png)
 
 3. **Pengujian Konten Statis (`/static.html`)**: Mengakses `http://localhost:8080/static.html` membuktikan bahwa Nginx melayani berkas HTML hasil *bind mount* secara langsung.
 
@@ -312,7 +312,7 @@ curl -i http://localhost:8080/health
 curl http://localhost:8080/static.html
 ```
 
-![Pengujian Akses Halaman Web Statis](assets/bab-3-/assets/prak-13.png)
+![Pengujian Akses Halaman Web Statis](assets/bab-3/assets/prak-13.png)
 
 4. **Pemeriksaan Log Gabungan**: Perintah `docker compose logs --tail 5` digunakan untuk meninjau log kesiapan basis data PostgreSQL, proses *worker* Gunicorn pada kontainer `app-1`, serta riwayat kode respons HTTP `200` pada kontainer `web-1`.
 
@@ -320,7 +320,7 @@ curl http://localhost:8080/static.html
 docker compose logs --tail 5
 ```
 
-![Pemeriksaan Log Gabungan Seluruh Layanan](assets/bab-3-/assets/prak-14.png)
+![Pemeriksaan Log Gabungan Seluruh Layanan](assets/bab-3/assets/prak-14.png)
 
 ## 3.7 Pembersihan Lingkungan Praktikum
 
