@@ -12,7 +12,7 @@ cd bab-7
 la -a
 ```
 
-![Struktur direktori kerja Bab 7](bab-7/assets/prak-1.png)
+![Struktur direktori kerja Bab 7](assets/bab-7/assets/prak-1.png)
 
 ## 7.2 Konfigurasi Variabel Lingkungan dan Perlindungan Berkas Sensitif
 
