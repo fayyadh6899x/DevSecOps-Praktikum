@@ -20,7 +20,7 @@ Repositori ini berisi dokumentasi lengkap, kode konfigurasi, skrip otomasi, sert
 
 Setiap bab praktikum terdokumentasi secara terpisah lengkap dengan langkah implementasi, analisis keamanan, dan bukti tangkapan layar (*screenshots*):
 
-| Bab | Topik Praktikum | Dokumen Laporan | Direktori Kerja & Aset |
+| Bab | Topik Praktikum | Dokumen Laporan | Aset |
 | :--- | :--- | :--- | :--- |
 | **Bab 1** | Fondasi Teoretis DevSecOps, Penetapan *Baseline* Laboratorium, dan Isolasi *Web Root* | [`laporan-bab-1.md`](./laporan-bab-1.md) | [`assets/bab-1/`](./assets/bab-1/) |
 | **Bab 2** | Instalasi Docker Engine, Konfigurasi Akses Non-Root, Manajemen Kontainer, dan *Custom Image* (`Dockerfile`) | [`laporan-bab-2.md`](./laporan-bab-2.md) | [`assets/bab-2/`](./assets/bab-2/) |
